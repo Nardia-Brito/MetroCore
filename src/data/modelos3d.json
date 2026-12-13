@@ -1,0 +1,38 @@
+{
+  "_leeme": "Modelos 3D reales integrados en la VISTA GENERAL del visor (public/models/). 'ancla': pieza procedural que el .glb reemplaza en su lugar (las demás piezas del modelo dejan de dibujarse aparte). 'reglas': el primer patrón (regex, sin distinguir mayúsculas) que coincida con el nombre del nodo o de uno de sus padres asigna esa pieza; todo lo demás va a 'resto'.",
+  "modelos": [
+    {
+      "archivo": "ens_bogie_motor.glb",
+      "operadora": "CAF",
+      "titulo": "Bogie motor (ensamblaje)",
+      "ancla": "freno_01",
+      "reglas": [
+        {
+          "id_pieza": "rueda_01",
+          "nodos": "^rueda"
+        },
+        {
+          "id_pieza": "freno_01",
+          "nodos": "^(disco_freno|pinza_freno)"
+        }
+      ],
+      "resto": "bogie_01"
+    },
+    {
+      "archivo": "ens_semaforo.glb",
+      "operadora": "ALSTOM",
+      "titulo": "Señal luminosa (semáforo)",
+      "ancla": "senal_01",
+      "reglas": [],
+      "resto": "senal_01"
+    },
+    {
+      "archivo": "motor_aguja.glb",
+      "operadora": "ALSTOM",
+      "titulo": "Motor de aguja",
+      "ancla": "aguja_01",
+      "reglas": [],
+      "resto": "aguja_01"
+    }
+  ]
+}

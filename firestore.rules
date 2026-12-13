@@ -1,0 +1,11 @@
+rules_version = '2';
+// Reglas para la DEMO del hackathon: exigen sesión (anónima), no separan por rol.
+// En producción: Firebase Auth con custom claims de rol y operadora.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{coleccion}/{id} {
+      allow read, create, update: if request.auth != null
+        && coleccion in ['piezas', 'actividades', 'informes', 'usuarios', 'planes', 'escenarios', 'planificaciones', 'solicitudes'];
+    }
+  }
+}

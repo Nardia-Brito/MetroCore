@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso · MetroCore</title>
+<style>
+:root{
+  --rojo:#d4202c; --rojo2:#a3141f; --rojo-claro:#fdecee;
+  --azul:#2456b5; --azul2:#1b3f86; --azul-claro:#eaf0fb;
+  --plata:#eef0f3; --plata2:#d9dde3; --plata3:#9aa3ae;
+  --texto:#16202c; --suave:#5b6673; --blanco:#fff;
+  --verde:#16a34a; --ambar:#f59e0b; --rojo-sem:#ef4444;
+  --radio:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--texto);
+  background:linear-gradient(180deg,#f7f8fa 0%,#eef0f3 100%);line-height:1.45;font-size:16px}
+img{max-width:100%;display:block}
+a{color:var(--azul)}
+.envoltura{max-width:1040px;margin:0 auto;padding:0 16px}
+i[data-i]{display:inline-flex;width:1.15em;height:1.15em;vertical-align:-.2em}
+i[data-i] svg{width:100%;height:100%}
+
+/* ---------- Banner con montañas facetadas ---------- */
+.banner{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--rojo) 0%,var(--rojo2) 100%);
+  border-bottom:4px solid var(--azul)}
+.banner .montanas{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+.banner .tren{position:absolute;opacity:.22;pointer-events:none}
+.banner-contenido{position:relative;z-index:2}
+
+/* Portada */
+.portada{min-height:92vh;display:flex;flex-direction:column}
+.portada .banner-contenido{padding:48px 16px 220px}
+.portada .marca{display:flex;align-items:center;gap:14px}
+.portada .logo{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center}
+.portada .logo i{width:34px;height:34px}
+.portada h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:28px 0 10px;letter-spacing:-.02em}
+.portada .sub{font-size:clamp(17px,2.6vw,22px);max-width:640px;opacity:.95;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px;background:#fff;color:var(--rojo2)}
+.chip.azul{background:var(--azul);color:#fff}
+.chip.osc{background:#334155;color:#fff}
+.portada .pie-portada{background:#fff;padding:22px 0;border-top:1px solid var(--plata2)}
+.pie-portada .envoltura{display:flex;flex-wrap:wrap;gap:14px 28px;color:var(--suave);font-size:14px}
+.pie-portada b{color:var(--texto)}
+
+/* ---------- Índice ---------- */
+.seccion{padding:42px 0 10px}
+.titulo-sec{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:clamp(24px,4.6vw,34px);letter-spacing:-.01em}
+.titulo-sec .num{flex:none;width:44px;height:44px;border-radius:14px;background:var(--rojo);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
+.bajada{color:var(--suave);margin:0 0 22px;font-size:17px}
+.rejilla{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tarjeta{position:relative;background:#fff;border:1px solid var(--plata2);border-radius:var(--radio);padding:18px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 6px 18px rgba(15,23,42,.05);overflow:hidden}
+a.tarjeta{text-decoration:none;color:inherit;display:block;transition:transform .15s}
+a.tarjeta:hover{transform:translateY(-2px)}
+.tarjeta-rol{padding:20px 20px 64px}
+.tarjeta-rol .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:12px}
+.tarjeta-rol .ico i{width:28px;height:28px}
+.tarjeta-rol h3{margin:0 0 4px;font-size:21px}
+.tarjeta-rol p{margin:0;color:var(--suave);font-size:15px}
+.tarjeta-rol .friso{position:absolute;left:0;right:0;bottom:0;height:34px}
+.tarjeta-rol .ir{position:absolute;right:16px;bottom:44px;font-weight:800;font-size:14px}
+.r-op .ico{background:var(--rojo)} .r-op .ir{color:var(--rojo)}
+.r-sup .ico{background:var(--azul)} .r-sup .ir{color:var(--azul)}
+.r-adm .ico{background:#334155} .r-adm .ir{color:#334155}
+.mini{display:flex;gap:12px;align-items:center;padding:14px 16px}
+.mini .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--azul-claro);color:var(--azul);display:flex;align-items:center;justify-content:center}
+.mini .ico i{width:22px;height:22px}
+.mini b{display:block}
+.mini span{color:var(--suave);font-size:14px}
+
+/* ---------- Cabecera de rol ---------- */
+.cab-rol{border-radius:24px;margin:8px 0 22px}
+.cab-rol .banner-contenido{padding:26px 22px 92px}
+.cab-rol h2{margin:0;font-size:clamp(26px,5vw,38px);letter-spacing:-.01em}
+.cab-rol p{margin:6px 0 0;opacity:.95;max-width:620px}
+.cab-rol .etq{display:inline-flex;gap:6px;align-items:center;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.cab-rol.azul{background:linear-gradient(135deg,var(--azul) 0%,var(--azul2) 100%);border-bottom-color:var(--rojo)}
+.cab-rol.osc{background:linear-gradient(135deg,#3b4756 0%,#1f2937 100%)}
+.sub-sec{display:flex;align-items:center;gap:10px;font-size:20px;margin:30px 0 12px}
+.sub-sec i{color:var(--rojo);width:24px;height:24px}
+
+/* ---------- Pasos ---------- */
+.pasos{display:grid;gap:16px}
+.paso{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--plata2);border-radius:var(--radio);padding:16px;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+@media (min-width:760px){
+  .paso{grid-template-columns:300px minmax(0,1fr);align-items:start;padding:18px}
+  .paso.ancho{grid-template-columns:minmax(0,1fr)}
+}
+.paso-txt{display:flex;gap:14px;align-items:flex-start}
+.n-grande{flex:none;font-size:46px;font-weight:900;line-height:.9;color:var(--rojo);min-width:52px;letter-spacing:-.04em}
+.r-sup-ctx .n-grande{color:var(--azul)}
+.r-adm-ctx .n-grande{color:#334155}
+.paso h4{margin:2px 0 4px;font-size:19px;line-height:1.2}
+.paso p{margin:0;color:var(--suave)}
+.claves{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.claves li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.claves .b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--azul);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 2px #fff,0 0 0 3px var(--azul)}
+.ojo{margin-top:10px;display:flex;gap:8px;padding:10px 12px;border-radius:12px;background:var(--azul-claro);color:var(--azul2);font-size:14px}
+.ojo.rojo{background:var(--rojo-claro);color:var(--rojo2)}
+.ojo i{flex:none;margin-top:2px}
+
+/* Capturas anotadas */
+figure.cap{margin:0;position:relative;border-radius:22px;overflow:hidden;background:#0f172a;box-shadow:0 0 0 6px #fff,0 0 0 7px var(--plata2),0 10px 24px rgba(15,23,42,.18);
+  max-width:300px;justify-self:center;width:100%}
+figure.cap.pc{max-width:100%;border-radius:14px}
+figure.cap img{width:100%;height:auto}
+.marca-caja{position:absolute;border:2.5px solid var(--azul);border-radius:10px;background:rgba(36,86,181,.07);box-shadow:0 0 0 2px rgba(255,255,255,.85);pointer-events:none}
+.marca-num{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--azul);color:#fff;font-weight:900;font-size:14px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.35);z-index:3}
+.marca-num.pulso::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--azul);opacity:.55}
+.marca-flecha{position:absolute;height:3px;background:var(--azul);transform-origin:0 50%;z-index:2;box-shadow:0 0 0 1px rgba(255,255,255,.8)}
+.marca-flecha::after{content:"";position:absolute;right:-2px;top:-5px;border-left:10px solid var(--azul);border-top:6.5px solid transparent;border-bottom:6.5px solid transparent}
+.cap-doble{display:grid;gap:12px;grid-template-columns:1fr 1fr;justify-self:center;max-width:420px;width:100%}
+.cap-doble figure.cap{max-width:none}
+
+/* ---------- Diagramas ---------- */
+.flujo{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:8px 0 4px}
+.nodo{flex:1 1 140px;min-width:130px;max-width:220px;background:#fff;border:2px solid var(--plata2);border-radius:16px;padding:12px;text-align:center;position:relative}
+.nodo .ic{width:42px;height:42px;margin:0 auto 6px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--rojo-claro);color:var(--rojo)}
+.nodo .ic i{width:22px;height:22px}
+.nodo b{display:block;font-size:15px;line-height:1.2}
+.nodo small{display:block;color:var(--suave);font-size:12.5px;margin-top:3px}
+.nodo .quien{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  background:var(--rojo);color:#fff;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.nodo.sup{border-color:#bcd0f3}.nodo.sup .ic{background:var(--azul-claro);color:var(--azul)}.nodo.sup .quien{background:var(--azul)}
+.nodo.adm{border-color:#cbd5e1}.nodo.adm .ic{background:#e2e8f0;color:#334155}.nodo.adm .quien{background:#334155}
+.nodo.ext{border-style:dashed}.nodo.ext .quien{background:#a16207}
+.nodo.decision{border-color:var(--ambar);background:#fffbeb}.nodo.decision .ic{background:#fef3c7;color:#b45309}
+.flecha{flex:0 0 30px;display:flex;align-items:center;justify-content:center;color:var(--plata3)}
+.flecha i{width:26px;height:26px}
+@media (max-width:640px){
+  .flujo{flex-direction:column;align-items:center}
+  .nodo{max-width:none;width:100%;flex:0 0 auto;display:grid;grid-template-columns:42px 1fr;gap:0 12px;text-align:left;align-items:center;padding:16px 12px 10px}
+  .nodo .ic{margin:0;grid-row:span 2}
+  .nodo small{margin-top:0}
+  .nodo .quien{left:18px;transform:none}
+  .flecha{flex-basis:30px;transform:rotate(90deg)}
+}
+.diagrama{margin-bottom:18px}
+.diagrama h3{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:center}
+.diagrama h3 .n{width:32px;height:32px;border-radius:10px;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.diagrama > p{margin:0 0 14px;color:var(--suave)}
+.rama{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.rama span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:6px 10px;border-radius:10px;background:var(--plata)}
+
+/* ---------- Semáforo e íconos ---------- */
+.semaforo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.luz{display:flex;gap:14px;align-items:center;padding:16px;border-radius:var(--radio);background:#fff;border:1px solid var(--plata2)}
+.luz .bola{flex:none;width:54px;height:54px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 6px var(--plata)}
+.luz b{font-size:19px;display:block}
+.luz span{color:var(--suave);font-size:14px}
+.barra-vida{height:16px;border-radius:999px;background:linear-gradient(90deg,var(--rojo-sem) 0 30%,var(--ambar) 30% 50%,var(--verde) 50% 100%);position:relative;margin:28px 0 30px}
+.barra-vida .t{position:absolute;top:22px;font-size:12.5px;font-weight:800;transform:translateX(-50%);color:var(--suave)}
+.barra-vida .alerta{position:absolute;left:30%;top:-26px;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--rojo2);white-space:nowrap}
+.barra-vida .alerta::after{content:"";position:absolute;left:50%;top:18px;height:22px;border-left:2px dashed var(--rojo2)}
+.iconos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.icono{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--plata2);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.icono .c{flex:none;width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--plata);color:var(--texto)}
+.icono .c i{width:21px;height:21px}
+.icono .c.r{background:var(--rojo);color:#fff}.icono .c.a{background:var(--azul);color:#fff}.icono .c.v{background:#dcfce7;color:#15803d}.icono .c.am{background:#fef3c7;color:#b45309}
+.icono b{display:block;font-size:14.5px}
+.icono span{color:var(--suave);font-size:13px}
+.pildora{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.kpi{background:#fff;border:1px solid var(--plata2);border-radius:var(--radio);padding:14px 16px;border-top:4px solid var(--azul)}
+.kpi .cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi code{font-family:"JetBrains Mono",Consolas,monospace;font-weight:800;color:var(--azul);font-size:14px}
+.kpi h4{margin:0;font-size:17px}
+.kpi .meta{margin-left:auto;font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--azul-claro);color:var(--azul2)}
+.kpi p{margin:6px 0 0;font-size:14.5px}
+.kpi .f{font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px;background:var(--plata);padding:7px 9px;border-radius:9px;margin-top:8px;color:#334155}
+.kpi .s{font-size:13px;color:var(--suave);margin-top:6px}
+.cat{margin:22px 0 10px;font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo)}
+.lectura{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:14px 0}
+.lectura div{background:#fff;border:1px solid var(--plata2);border-radius:14px;padding:12px}
+.lectura b{display:block;font-family:"JetBrains Mono",Consolas,monospace;font-size:20px;color:var(--azul)}
+.lectura span{font-size:14px;color:var(--suave)}
+
+/* ---------- FAQ ---------- */
+details.faq{background:#fff;border:1px solid var(--plata2);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.faq summary{cursor:pointer;list-style:none;padding:15px 16px;font-weight:800;display:flex;gap:10px;align-items:center;font-size:16.5px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .q{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--rojo-claro);color:var(--rojo)}
+details.faq summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--plata3)}
+details.faq[open] summary::after{content:"–"}
+details.faq .r{padding:0 16px 16px 60px}
+details.faq ol,details.faq ul{margin:0;padding-left:20px}
+details.faq li{margin:4px 0}
+
+/* ---------- Requisitos ---------- */
+.req{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.req .tarjeta h4{margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.req code,.cmd{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.5px}
+.cmd{display:block;background:#0f172a;color:#e2e8f0;padding:9px 12px;border-radius:10px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.lim li{margin:5px 0}
+
+/* ---------- Hojas resumen ---------- */
+.hoja{background:#fff;border:1px solid var(--plata2);border-radius:20px;overflow:hidden;margin-bottom:22px;box-shadow:0 6px 18px rgba(15,23,42,.06)}
+.hoja .banner{border-radius:0}
+.hoja .banner-contenido{padding:18px 20px 58px;display:flex;align-items:center;gap:14px}
+.hoja .banner-contenido h3{margin:0;font-size:24px}
+.hoja .banner-contenido small{opacity:.9}
+.hoja .ico{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center}
+.hoja .ico i{width:28px;height:28px}
+.hoja-cuerpo{padding:18px 20px 20px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hoja-cuerpo h5{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.hoja ol.acc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hoja ol.acc li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.hoja ol.acc .n{flex:none;width:28px;height:28px;border-radius:9px;background:var(--rojo);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.hoja.sup ol.acc .n{background:var(--azul)} .hoja.adm ol.acc .n{background:#334155}
+.hoja .caja{background:var(--plata);border-radius:14px;padding:12px 14px;font-size:14.5px}
+.hoja .caja p{margin:0 0 6px}
+
+/* ---------- Navegación flotante ---------- */
+.ir-arriba{position:fixed;right:14px;bottom:14px;z-index:20;width:48px;height:48px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 16px rgba(36,86,181,.4);text-decoration:none;font-size:22px;font-weight:900}
+.pie{margin-top:40px;padding:26px 0 60px;color:var(--suave);font-size:14px;border-top:1px solid var(--plata2)}
+
+/* ---------- Impresión / PDF ---------- */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  .ir-arriba{display:none}
+  .portada{min-height:auto;page-break-after:always}
+  .portada .banner-contenido{padding:40px 0 200px}
+  .seccion{padding-top:16px;page-break-before:always}
+  .seccion.sin-salto{page-break-before:auto}
+  .paso,.tarjeta,.kpi,.diagrama,.luz,.icono,details.faq,.hoja,figure.cap{break-inside:avoid}
+  .pasos{grid-template-columns:1fr 1fr;gap:10px}
+  .paso{grid-template-columns:150px minmax(0,1fr);padding:10px;gap:10px}
+  .paso.ancho{grid-column:1 / -1;grid-template-columns:minmax(0,1fr)}
+  .n-grande{font-size:32px;min-width:34px}
+  .paso h4{font-size:15px}
+  .claves li{font-size:12.5px}
+  .ojo{font-size:12px;padding:7px 9px}
+  figure.cap{max-width:150px;box-shadow:0 0 0 1px var(--plata2);border-radius:12px}
+  .marca-num{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:11px}
+  .marca-num.pulso::after{inset:-4px}
+  .sub-sec,.cat,.titulo-sec,.bajada{break-after:avoid;page-break-after:avoid}
+  .bajada + .hoja{page-break-before:auto}
+  figure.cap.pc{max-width:100%}
+  details.faq .r{display:block;padding-left:16px}
+  details.faq summary::after,details.faq[open] summary::after{content:""}
+  details.faq summary{padding-bottom:6px}
+  .seccion#faq,.seccion#hojas{page-break-before:always}
+  .hoja{page-break-before:always;box-shadow:none;border:none}
+  .banner,.cab-rol,.nodo .quien,.marca-num,.marca-caja,.claves .b,.titulo-sec .num,.hoja ol.acc .n,.barra-vida,.luz .bola,.icono .c{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<header class="portada" id="inicio">
+  <div class="banner" style="flex:1">
+    <svg class="tren" data-tren style="right:-40px;bottom:96px;width:min(720px,110%)"></svg>
+    <svg class="montanas" data-montanas="7" data-alto="190" data-picos="16"></svg>
+    <div class="envoltura banner-contenido">
+      <div class="marca">
+        <span class="logo"><i data-i="train-front"></i></span>
+        <div><b style="font-size:22px">MetroCore</b><br><span style="opacity:.9">Rielvisor · Metro de Quito</span></div>
+      </div>
+      <h1>Manual de uso</h1>
+      <p class="sub">Supervisión del mantenimiento de la Primera Línea, desde el celular en la vía hasta el panel de indicadores.</p>
+      <div class="chips">
+        <span class="chip"><i data-i="hard-hat"></i> Operador o mantenedor</span>
+        <span class="chip azul"><i data-i="shield-check"></i> Supervisor</span>
+        <span class="chip osc"><i data-i="chart-line"></i> Administrativo</span>
+      </div>
+      <div class="chips">
+        <span class="chip" style="background:rgba(255,255,255,.15);color:#fff">CAF · material rodante</span>
+        <span class="chip" style="background:rgba(255,255,255,.15);color:#fff">ALSTOM · señalización</span>
+        <span class="chip" style="background:rgba(255,255,255,.15);color:#fff">CFMQ · infraestructura, electricidad y telecom</span>
+      </div>
+    </div>
+  </div>
+  <div class="pie-portada">
+    <div class="envoltura">
+      <span><b>CompuFest 2026</b> · Track 3</span>
+      <span><b>Versión</b> 0.1 · diciembre 2026</span>
+      <span><b>Capturas</b> reales de la app con datos de demostración anonimizados</span>
+    </div>
+  </div>
+</header>
+
+<main class="envoltura">
+
+<!-- ================= ÍNDICE ================= -->
+<section class="seccion sin-salto" id="indice">
+  <h2 class="titulo-sec"><span class="num"><i data-i="map"></i></span>¿Qué necesitas hacer?</h2>
+  <p class="bajada">Toca tu rol. Cada sección tiene pasos con capturas y números que señalan dónde tocar.</p>
+  <div class="rejilla">
+    <a class="tarjeta tarjeta-rol r-op" href="#operador">
+      <span class="ico"><i data-i="hard-hat"></i></span>
+      <h3>Operador o mantenedor</h3>
+      <p>Tus tareas del turno, checklist, fotos, informe y reporte de incidencias.</p>
+      <span class="ir">Ver pasos →</span>
+      <svg class="friso" data-montanas="11" data-alto="34" data-picos="12"></svg>
+    </a>
+    <a class="tarjeta tarjeta-rol r-sup" href="#supervisor">
+      <span class="ico"><i data-i="shield-check"></i></span>
+      <h3>Supervisor</h3>
+      <p>Planifica, asigna, firma informes, cuida a la cuadrilla y consulta el visor 3D y Hermes.</p>
+      <span class="ir">Ver pasos →</span>
+      <svg class="friso" data-montanas="21" data-alto="34" data-picos="12"></svg>
+    </a>
+    <a class="tarjeta tarjeta-rol r-adm" href="#administrativo">
+      <span class="ico"><i data-i="chart-line"></i></span>
+      <h3>Administrativo</h3>
+      <p>Mapa de la línea, bandeja de alertas, KPIs, planificaciones, datos y Power BI.</p>
+      <span class="ir">Ver pasos →</span>
+      <svg class="friso" data-montanas="31" data-alto="34" data-picos="12"></svg>
+    </a>
+  </div>
+  <div class="rejilla" style="margin-top:14px">
+    <a class="tarjeta mini" href="#empezar"><span class="ico"><i data-i="smartphone"></i></span><div><b>Antes de empezar</b><span>Requisitos, ingreso y barra superior</span></div></a>
+    <a class="tarjeta mini" href="#diagramas"><span class="ico"><i data-i="workflow"></i></span><div><b>Diagramas de flujo</b><span>Turno, cierre, planificación, Power BI</span></div></a>
+    <a class="tarjeta mini" href="#leyenda"><span class="ico"><i data-i="eye"></i></span><div><b>Semáforo e íconos</b><span>Qué significa cada color y símbolo</span></div></a>
+    <a class="tarjeta mini" href="#kpis"><span class="ico"><i data-i="chart-column"></i></span><div><b>Guía de KPIs</b><span>Qué mide cada uno y cómo leerlo</span></div></a>
+    <a class="tarjeta mini" href="#faq"><span class="ico"><i data-i="circle-help"></i></span><div><b>Problemas frecuentes</b><span>Sin señal, foto, alerta del 30 %</span></div></a>
+    <a class="tarjeta mini" href="#hojas"><span class="ico"><i data-i="printer"></i></span><div><b>Hojas resumen</b><span>Una página por rol, para imprimir</span></div></a>
+  </div>
+</section>
+
+<!-- ================= ANTES DE EMPEZAR ================= -->
+<section class="seccion" id="empezar">
+  <h2 class="titulo-sec"><span class="num"><i data-i="smartphone"></i></span>Antes de empezar</h2>
+  <p class="bajada">Qué necesitas, cómo abrir la app y cómo entrar con tu rol.</p>
+
+  <div class="req">
+    <div class="tarjeta">
+      <h4><i data-i="monitor"></i> Para levantar la app</h4>
+      <p style="margin:0 0 6px;color:var(--suave)">Lo hace una sola persona del equipo en una laptop.</p>
+      <ul style="margin:0;padding-left:18px">
+        <li>Node.js 22.12 o superior, con npm.</li>
+        <li>En la carpeta del proyecto, ejecuta:</li>
+      </ul>
+      <code class="cmd">npm install</code>
+      <code class="cmd">npm run dev</code>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Abre <b>http://localhost:5173</b>. Desde el celular, usa la IP de la laptop en la misma red wifi.</p>
+    </div>
+    <div class="tarjeta">
+      <h4><i data-i="smartphone"></i> Para usarla</h4>
+      <ul style="margin:0;padding-left:18px">
+        <li>Un celular, tablet o PC con navegador actualizado (Chrome, Edge o Safari).</li>
+        <li>Cámara, si vas a subir fotos de evidencia.</li>
+        <li>Micrófono, si quieres dictar en lugar de escribir.</li>
+        <li>Para instalarla como app en el celular hace falta HTTPS (por ejemplo, Firebase Hosting).</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h4><i data-i="cloud"></i> Dónde se guardan los datos</h4>
+      <ul style="margin:0;padding-left:18px">
+        <li><b>Local</b>: sin Firebase, todo queda en ese dispositivo.</li>
+        <li><b>Nube · en vivo</b>: con Firebase, todos ven los cambios al instante.</li>
+        <li><b>Sin red · local</b>: se guarda en el equipo y se sube al reconectar.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="log-out"></i> Entrar a MetroCore</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="login_1" data-m="1,2,3,4"><img src="capturas/login_1.jpg" alt="Pantalla de acceso con los tres roles"></figure>
+      <div class="paso-txt"><span class="n-grande">1</span><div>
+        <h4>Elige tu rol</h4>
+        <p>Toca la tarjeta de tu rol. Operador y mantenedor son un solo rol.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Operador o mantenedor: trabajo de campo.</li>
+          <li><span class="b">2</span>Supervisor: planifica y aprueba.</li>
+          <li><span class="b">3</span>Administrativo: ve toda la red.</li>
+          <li><span class="b">4</span>A, A+, A++: cambia el tamaño de letra.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="login_2" data-m="1,2"><img src="capturas/login_2.jpg" alt="Selector de operadora y botón Entrar"></figure>
+      <div class="paso-txt"><span class="n-grande">2</span><div>
+        <h4>Elige tu operadora y entra</h4>
+        <p>Toca CAF, ALSTOM o CFMQ. Después toca «Entrar como…».</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Tu operadora filtra tu trabajo.</li>
+          <li><span class="b">2</span>Entras con un toque.</li>
+        </ul>
+        <div class="ojo"><i data-i="circle-help"></i><span>El Administrativo no elige operadora: ve la red completa y filtra adentro. También puedes entrar con usuario y clave (clave de la demo: <b>demo2026</b>).</span></div>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="eye"></i> La barra roja de arriba</h3>
+  <div class="iconos">
+    <div class="icono"><span class="c"><i data-i="hard-drive"></i></span><div><b>Estado de conexión</b><span>Local · Nube en vivo · Sin red</span></div></div>
+    <div class="icono"><span class="c"><i data-i="type"></i></span><div><b>A · A+ · A++</b><span>Agranda la letra</span></div></div>
+    <div class="icono"><span class="c"><i data-i="moon"></i></span><div><b>Modo nocturno</b><span>Pantalla oscura para el túnel</span></div></div>
+    <div class="icono"><span class="c"><i data-i="log-out"></i></span><div><b>Cerrar sesión</b><span>Vuelves a la pantalla de acceso</span></div></div>
+    <div class="icono"><span class="c r"><i data-i="megaphone"></i></span><div><b>Reportar incidencia</b><span>Botón rojo flotante (Operador y Supervisor)</span></div></div>
+  </div>
+  <div class="ojo" style="margin-top:12px"><i data-i="smartphone"></i><span>En el celular las secciones están en la barra de abajo. Si no ves una (por ejemplo Hermes), desliza la barra hacia la izquierda. En PC están en la columna de la izquierda.</span></div>
+</section>
+
+<!-- ================= OPERADOR ================= -->
+<section class="seccion r-op-ctx" id="operador">
+  <div class="banner cab-rol">
+    <svg class="tren" data-tren style="right:-30px;bottom:30px;width:min(460px,90%)"></svg>
+    <svg class="montanas" data-montanas="12" data-alto="70" data-picos="14"></svg>
+    <div class="banner-contenido">
+      <span class="etq"><i data-i="hard-hat"></i> Rol 1</span>
+      <h2>Operador o mantenedor</h2>
+      <p>Trabajas desde el celular en la vía. Tienes dos secciones: <b>Actividades</b> e <b>Informes</b>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="clipboard-list"></i> Empieza tu turno</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="op_inicio" data-orden="9.5,27.6;2;3;4"><img src="capturas/op_inicio.jpg" alt="Inicio del operador"></figure>
+      <div class="paso-txt"><span class="n-grande">1</span><div>
+        <h4>Mira tu inicio</h4>
+        <p>Arriba ves tu señal y la tarea más urgente, en rojo.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Señal: «Conectado» o «Sin señal».</li>
+          <li><span class="b">2</span>Tarea más prioritaria.</li>
+          <li><span class="b">3</span>Toca «Abrir ahora» para empezarla.</li>
+          <li><span class="b">4</span>Reportar incidencia, siempre a mano.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_panel" data-m="1,2,3"><img src="capturas/op_panel.jpg" alt="Clima, probabilidad de incidente y carga del día"></figure>
+      <div class="paso-txt"><span class="n-grande">2</span><div>
+        <h4>Revisa clima y carga del día</h4>
+        <p>Te ayuda a prever problemas antes de bajar a la vía.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Probabilidad de incidente hoy. Toca «Ver de dónde sale».</li>
+          <li><span class="b">2</span>Progreso: tareas hechas de las del turno.</li>
+          <li><span class="b">3</span>Carga: tranquilo, moderado o pesado.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_turno" data-m="1,2,3,4"><img src="capturas/op_turno.jpg" alt="Turno, break y lista de actividades"></figure>
+      <div class="paso-txt"><span class="n-grande">3</span><div>
+        <h4>Revisa turno, break y tus tareas</h4>
+        <p>Tu turno y tu break vienen de tu perfil. No los marcas a mano.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Turno: «En curso» o «Fuera de turno».</li>
+          <li><span class="b">2</span>Break: se pone ámbar cuando estás en él.</li>
+          <li><span class="b">3</span>Toca «Abrir» en cualquier tarea.</li>
+          <li><span class="b">4</span>El número rojo = tareas pendientes.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="wrench"></i> Haz el mantenimiento y genera el informe</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="op_act_1" data-m="1,2,3"><img src="capturas/op_act_1.jpg" alt="Lista de chequeo"></figure>
+      <div class="paso-txt"><span class="n-grande">4</span><div>
+        <h4>Responde la lista de chequeo</h4>
+        <p>Marca cada punto. Los que tienen * son obligatorios.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>X: vuelves sin guardar.</li>
+          <li><span class="b">2</span>Contador de puntos respondidos.</li>
+          <li><span class="b">3</span>Cumple · No cumple · Observación · No aplica.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_act_2" data-m="1,2,3"><img src="capturas/op_act_2.jpg" alt="Hallazgo escrito y dictado"></figure>
+      <div class="paso-txt"><span class="n-grande">5</span><div>
+        <h4>Escribe o dicta el hallazgo</h4>
+        <p>Si marcas «No cumple» u «Observación», tienes que decir qué encontraste.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Punto marcado como Observación.</li>
+          <li><span class="b">2</span>Escribe qué viste.</li>
+          <li><span class="b">3</span>O toca el micrófono y dícteselo.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_act_3" data-m="1,2"><img src="capturas/op_act_3.jpg" alt="Últimos 4 antecedentes de la pieza"></figure>
+      <div class="paso-txt"><span class="n-grande">6</span><div>
+        <h4>Mira los antecedentes</h4>
+        <p>Ves las 4 últimas intervenciones de esa pieza, sistema o estación.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Lo más reciente va arriba.</li>
+          <li><span class="b">2</span>Si cambiaste la pieza, marca «Se reemplazó la pieza».</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_act_4" data-m="1,2,3"><img src="capturas/op_act_4.jpg" alt="Horario real y foto"></figure>
+      <div class="paso-txt"><span class="n-grande">7</span><div>
+        <h4>Registra horas y toma la foto</h4>
+        <p>La foto se achica sola para que pese poco.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Toca «Iniciar ahora» al empezar.</li>
+          <li><span class="b">2</span>Toca «Terminar ahora» al acabar.</li>
+          <li><span class="b">3</span>Toma o adjunta la foto de evidencia.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_act_5" data-m="1,2,3"><img src="capturas/op_act_5.jpg" alt="Observaciones y botón Generar informe"></figure>
+      <div class="paso-txt"><span class="n-grande">8</span><div>
+        <h4>Cierra con observaciones</h4>
+        <p>Elige el resultado general y cuenta qué hiciste.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Resultado general: sin novedad, desgaste, falla…</li>
+          <li><span class="b">2</span>Dicta las observaciones si prefieres.</li>
+          <li><span class="b">3</span>Toca «Generar informe».</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_informe_1" data-m="1,2"><img src="capturas/op_informe_1.jpg" alt="Informe de mantenimiento generado"></figure>
+      <div class="paso-txt"><span class="n-grande">9</span><div>
+        <h4>Revisa tu informe</h4>
+        <p>Se arma solo, con datos, checklist, foto, antecedentes y firmas.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>«Imprimir / Guardar PDF»: elige «Guardar como PDF».</li>
+          <li><span class="b">2</span>Volver a tus actividades.</li>
+        </ul>
+        <div class="ojo"><i data-i="stamp"></i><span>Tu firma de <b>Entrega</b> queda puesta. El supervisor firma Recepción, Verificación y Aprobación.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_informes" data-m="1"><img src="capturas/op_informes.jpg" alt="Mis informes"></figure>
+      <div class="paso-txt"><span class="n-grande">10</span><div>
+        <h4>Encuentra tus informes</h4>
+        <p>Toca «Informes» abajo. El ícono de cámara indica que tiene foto.</p>
+        <ul class="claves"><li><span class="b">1</span>Sección Informes.</li></ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="megaphone"></i> Si pasa algo en la vía</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="op_incidencia" data-m="1,2,3"><img src="capturas/op_incidencia.jpg" alt="Reportar incidencia"></figure>
+      <div class="paso-txt"><span class="n-grande">11</span><div>
+        <h4>Reporta una incidencia</h4>
+        <p>Toca el botón rojo «Reportar incidencia».</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Tipo: Lluvia, Inundación, Falla u Otro.</li>
+          <li><span class="b">2</span>Estación y qué pasa (puedes dictarlo).</li>
+          <li><span class="b">3</span>Toca «Enviar a Administración».</li>
+        </ul>
+        <div class="ojo"><i data-i="send"></i><span>Llega primero a Administración. Cuando la confirma, baja a tu supervisor y a la cuadrilla.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="op_sin_senal" data-orden="1;9.5,20.4"><img src="capturas/op_sin_senal.jpg" alt="Modo sin señal"></figure>
+      <div class="paso-txt"><span class="n-grande">12</span><div>
+        <h4>Trabaja sin señal en el túnel</h4>
+        <p>Sigue trabajando normal. Todo se guarda en tu celular.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Aviso ámbar: «Sin señal (bajo tierra)».</li>
+          <li><span class="b">2</span>En la demo, este interruptor simula perder la señal.</li>
+        </ul>
+        <div class="ojo rojo"><i data-i="radio"></i><span>Sin señal no te llegan alertas a la app: tu supervisor te avisa por radio.</span></div>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SUPERVISOR ================= -->
+<section class="seccion r-sup-ctx" id="supervisor">
+  <div class="banner cab-rol azul">
+    <svg class="tren" data-tren style="right:-30px;bottom:30px;width:min(460px,90%)"></svg>
+    <svg class="montanas" data-montanas="22" data-alto="70" data-picos="14"></svg>
+    <div class="banner-contenido">
+      <span class="etq"><i data-i="shield-check"></i> Rol 2</span>
+      <h2>Supervisor</h2>
+      <p>Seis secciones: <b>Plan</b>, <b>Bandeja</b>, <b>Radio</b>, <b>3D</b>, <b>KPIs</b> y <b>Hermes</b>. Solo ves tu operadora.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="calendar-plus"></i> Planificación</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="sup_plan_1" data-m="1,2" data-p="50,77;50,83"><img src="capturas/sup_plan_1.jpg" alt="Clima y simulador de emergencia del supervisor"></figure>
+      <div class="paso-txt"><span class="n-grande">1</span><div>
+        <h4>Empieza por el clima</h4>
+        <p>Ves la probabilidad de incidente de hoy para tu operadora.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Probabilidad de incidente hoy.</li>
+          <li><span class="b">2</span>Sección Plan.</li>
+          <li><span class="b">3</span>Elige el tipo de alerta.</li>
+          <li><span class="b">4</span>«Reportar a Administración» para escalarla.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_plan_2" data-p="82,41;25,68;25,88"><img src="capturas/sup_plan_2.jpg" alt="Estación más crítica e indicadores de cumplimiento"></figure>
+      <div class="paso-txt"><span class="n-grande">2</span><div>
+        <h4>Atiende la estación más crítica</h4>
+        <p>Ves quién está libre cerca y lo mandas con un toque.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>«Asignar» manda a esa persona a la estación.</li>
+          <li><span class="b">2</span>Cumplimiento del turno. Toca para ver de dónde sale.</li>
+          <li><span class="b">3</span>Conflictos y piezas bajo 30 %.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_crear_1" data-m="1,2,3"><img src="capturas/sup_crear_1.jpg" alt="Crear y asignar tarea, parte 1"></figure>
+      <div class="paso-txt"><span class="n-grande">3</span><div>
+        <h4>Crea una tarea</h4>
+        <p>Baja hasta «Crear y asignar tarea».</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Elige la pieza (ves su % de vida útil).</li>
+          <li><span class="b">2</span>Escribe qué hay que hacer.</li>
+          <li><span class="b">3</span>Elige a quién. Su turno y break se llenan solos.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_crear_2" data-m="1,2,3"><img src="capturas/sup_crear_2.jpg" alt="Crear y asignar tarea, parte 2"></figure>
+      <div class="paso-txt"><span class="n-grande">4</span><div>
+        <h4>Completa y valida</h4>
+        <p>Pon fecha, horas, zona, tipo y prioridad.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>El plan arma el checklist que verá el operador.</li>
+          <li><span class="b">2</span>Marca si ocupa vía o corta energía.</li>
+          <li><span class="b">3</span>Toca «Validar y asignar».</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_crear_3" data-p="50,74"><img src="capturas/sup_crear_3.jpg" alt="Avisos de conflicto al validar"></figure>
+      <div class="paso-txt"><span class="n-grande">5</span><div>
+        <h4>Revisa los conflictos</h4>
+        <p>Si dos trabajos chocan en vía, energía o persona, la app te avisa.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Lee los avisos. Cambia el horario o toca «Asignar a pesar del conflicto».</li>
+        </ul>
+        <div class="ojo rojo"><i data-i="triangle-alert"></i><span>Ejemplo: una prueba que necesita energía y un trabajo que la corta, en la misma vía y hora.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_trabajos" data-m="1"><img src="capturas/sup_trabajos.jpg" alt="Trabajos del turno"></figure>
+      <div class="paso-txt"><span class="n-grande">6</span><div>
+        <h4>Sigue los trabajos del turno</h4>
+        <p>Ves horario, trabajo, persona y zona de cada tarea de hoy.</p>
+        <ul class="claves"><li><span class="b">1</span>En el celular, desliza la tabla a la derecha para ver más columnas.</li></ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="inbox"></i> Bandeja: asigna y firma</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="sup_bandeja_1" data-m="1"><img src="capturas/sup_bandeja_1.jpg" alt="Tareas por asignar"></figure>
+      <div class="paso-txt"><span class="n-grande">7</span><div>
+        <h4>Asigna las tareas que llegan</h4>
+        <p>Aquí caen las tareas de la planificación maestra y las prioridades de Administración.</p>
+        <ul class="claves"><li><span class="b">1</span>Tareas por asignar: elige persona y confirma.</li></ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_bandeja_2" data-p="50,27;78,52;29,66"><img src="capturas/sup_bandeja_2.jpg" alt="Informes por aprobar con firmas"></figure>
+      <div class="paso-txt"><span class="n-grande">8</span><div>
+        <h4>Firma los informes</h4>
+        <p>Firmas en orden. No se puede saltar etapas.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Cuántos faltan esta semana.</li>
+          <li><span class="b">2</span>«Ver informe» antes de firmar.</li>
+          <li><span class="b">3</span>Firma Recepción, luego Verificación y Aprobación.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="radio"></i> Cuadrilla y radio</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="sup_cuadrilla" data-m="1" data-p="12,57;20,87"><img src="capturas/sup_cuadrilla.jpg" alt="Cuadrilla con y sin señal"></figure>
+      <div class="paso-txt"><span class="n-grande">9</span><div>
+        <h4>Ubica a tu cuadrilla</h4>
+        <p>Sabes quién tiene señal y a quién avisar por radio.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Cuántos con señal y sin señal.</li>
+          <li><span class="b">2</span>Estado de cada persona y su tarea.</li>
+          <li><span class="b">3</span>Sin señal: avisa por radio y toca «Confirmar aviso por radio».</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="box"></i> Visor 3D por pieza</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="sup_visor_1" data-m="1" data-p="30,28"><img src="capturas/sup_visor_1.jpg" alt="Visor 3D de piezas"></figure>
+      <div class="paso-txt"><span class="n-grande">10</span><div>
+        <h4>Mueve el modelo</h4>
+        <p>Arrastra para girar. Pellizca o usa la rueda para acercar.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Toca una pieza para ver su desgaste.</li>
+          <li><span class="b">2</span>Colores: verde, ámbar o rojo (ver semáforo).</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_visor_3" data-m="1,2"><img src="capturas/sup_visor_3.jpg" alt="Detalle de pieza en alerta crítica"></figure>
+      <div class="paso-txt"><span class="n-grande">11</span><div>
+        <h4>Lee la ficha de la pieza</h4>
+        <p>Ves vida útil, desgaste y sus últimas intervenciones.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Alerta crítica: 30 % o menos de vida útil.</li>
+          <li><span class="b">2</span>Últimas intervenciones de esa pieza.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="chart-column"></i> KPIs y Hermes</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="sup_kpis_movil" data-p="30,26;50,36;50,55;15,85;25,91"><img src="capturas/sup_kpis_movil.jpg" alt="KPIs en el celular"></figure>
+      <div class="paso-txt"><span class="n-grande">12</span><div>
+        <h4>Consulta tus KPIs</h4>
+        <p>Los mismos de Administración, solo de tu operadora.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Periodo: semana, mes, trimestre, año o corte.</li>
+          <li><span class="b">2</span>Flechas para el periodo anterior o siguiente.</li>
+          <li><span class="b">3</span>Elige el indicador.</li>
+          <li><span class="b">4</span>«+ Comparar» superpone hasta 3.</li>
+          <li><span class="b">5</span>Máx, Mín y Actual del gráfico.</li>
+        </ul>
+        <div class="ojo"><i data-i="chart-column"></i><span>Cómo leer cada KPI: <a href="#kpis">Guía de KPIs</a>.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_hermes_1" data-m="1" data-p="40,40"><img src="capturas/sup_hermes_1.jpg" alt="Hermes, búsqueda"></figure>
+      <div class="paso-txt"><span class="n-grande">13</span><div>
+        <h4>Pregúntale a Hermes</h4>
+        <p>Escribe la falla como la dirías en la vía. No es un chat: busca informes parecidos.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Escribe tu pregunta.</li>
+          <li><span class="b">2</span>O toca un ejemplo.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="sup_hermes_2" data-m="1" data-p="90,17.5;22,35;50,45"><img src="capturas/sup_hermes_2.jpg" alt="Resultados Top-1 y Top-2 de Hermes"></figure>
+      <div class="paso-txt"><span class="n-grande">14</span><div>
+        <h4>Lee el Top-1 y el Top-2</h4>
+        <p>Hermes te da los dos informes más parecidos y explica por qué.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Top-1: el más parecido.</li>
+          <li><span class="b">2</span>% de parecido con tu pregunta.</li>
+          <li><span class="b">3</span>Palabras que coincidieron.</li>
+          <li><span class="b">4</span>Abre el informe completo.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ADMINISTRATIVO ================= -->
+<section class="seccion r-adm-ctx" id="administrativo">
+  <div class="banner cab-rol osc">
+    <svg class="tren" data-tren style="right:-30px;bottom:30px;width:min(460px,90%)"></svg>
+    <svg class="montanas" data-montanas="32" data-alto="70" data-picos="14"></svg>
+    <div class="banner-contenido">
+      <span class="etq"><i data-i="chart-line"></i> Rol 3</span>
+      <h2>Administrativo</h2>
+      <p>Ves las tres operadoras. Secciones: <b>Mapa</b>, <b>Bandeja</b>, <b>KPIs</b>, <b>Comparador</b>, <b>Planificaciones</b>, <b>Datos y Power BI</b>, <b>Cómo funciona</b> y <b>Hermes</b>.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="map"></i> Mapa de la línea</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="adm_mapa_1" data-p="50,57;50,76;50,89"><img src="capturas/adm_mapa_1.jpg" alt="Clima y simulador de emergencia"></figure>
+      <div class="paso-txt"><span class="n-grande">1</span><div>
+        <h4>Revisa el clima y simula alertas</h4>
+        <p>Desde aquí registras alertas críticas de la red.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Probabilidad de incidente de la red.</li>
+          <li><span class="b">2</span>Elige el escenario y la fuente (sensor o ciudadano).</li>
+          <li><span class="b">3</span>Toca «Simular alerta entrante».</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_mapa_2" data-p="30,21;50,50;30,78"><img src="capturas/adm_mapa_2.jpg" alt="Corredor y mapa de la Primera Línea"></figure>
+      <div class="paso-txt"><span class="n-grande">2</span><div>
+        <h4>Lee el mapa de estaciones</h4>
+        <p>Las 15 estaciones de Quitumbe a El Labrador, con su color de alerta.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Rojo crítica · azul vigilar · verde normal.</li>
+          <li><span class="b">2</span>Barra más alta = estación más crítica. Tócala.</li>
+          <li><span class="b">3</span>Mapa vertical, norte arriba.</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_mapa_3" data-m="1" data-p="50,56"><img src="capturas/adm_mapa_3.jpg" alt="Detalle de estación y envío de prioridad"></figure>
+      <div class="paso-txt"><span class="n-grande">3</span><div>
+        <h4>Envía la prioridad al supervisor</h4>
+        <p>Ves piezas en rojo, correctivos, trabajos y agua de la estación.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Enviar prioridad al supervisor de…</li>
+          <li><span class="b">2</span>Toca CAF, ALSTOM o CFMQ.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="inbox"></i> Bandeja del Administrativo</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="adm_bandeja" data-p="50,28;45,59;45,78"><img src="capturas/adm_bandeja.jpg" alt="Bandeja del Administrativo"></figure>
+      <div class="paso-txt"><span class="n-grande">4</span><div>
+        <h4>Confirma lo que llega</h4>
+        <p>Nada baja a supervisores ni a la cuadrilla hasta que tú confirmes.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Pendientes: alertas, incidencias y planificación.</li>
+          <li><span class="b">2</span>Alertas críticas: «Confirmar (OK) y difundir».</li>
+          <li><span class="b">3</span>Incidencias del personal: «Confirmar y enviar a Supervisión».</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="chart-column"></i> KPIs y dashboard (mejor en PC)</h3>
+  <div class="pasos">
+    <article class="paso ancho">
+      <figure class="cap pc" data-cap="adm_kpis_pc_1" data-m="1,2,3,4,5,6" data-p="47,29;44,33;65,59.5;83,69"><img src="capturas/adm_kpis_pc_1.jpg" alt="Terminal de KPIs en PC"></figure>
+      <div class="paso-txt"><span class="n-grande">5</span><div>
+        <h4>Usa la terminal de KPIs</h4>
+        <p>Funciona como un gráfico de bolsa: eliges indicador, periodo y operadora.</p>
+        <ul class="claves" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <li><span class="b">1</span>Periodo: semana, mes, trimestre, año o corte.</li>
+          <li><span class="b">2</span>Operadora: todas, CAF, ALSTOM o CFMQ.</li>
+          <li><span class="b">3</span>Categoría: RAM, cumplimiento, tiempos, calidad, eficiencia.</li>
+          <li><span class="b">4</span>Máx, Mín y Actual del rango visible.</li>
+          <li><span class="b">5</span>«+ Comparar» para superponer.</li>
+          <li><span class="b">6</span>Tipo de gráfico: área, línea o velas.</li>
+          <li><span class="b">7</span>Valor actual del periodo.</li>
+          <li><span class="b">8</span>Cambio: ▲ sube, ▼ baja, en puntos y %.</li>
+          <li><span class="b">9</span>Línea verde: la meta.</li>
+          <li><span class="b">10</span>«Ver los registros que lo forman».</li>
+        </ul>
+      </div></div>
+    </article>
+    <article class="paso ancho">
+      <figure class="cap pc" data-cap="adm_kpis_pc_2" data-m="1" data-p="60,52;85,32;85,44;63,61"><img src="capturas/adm_kpis_pc_2.jpg" alt="Comparación de KPIs"></figure>
+      <div class="paso-txt"><span class="n-grande">6</span><div>
+        <h4>Compara hasta 3 KPIs</h4>
+        <p>Toca + en la lista. Cada uno toma un color y un tipo de línea.</p>
+        <ul class="claves" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <li><span class="b">1</span>KPI agregado (✓). Tócalo otra vez para quitarlo.</li>
+          <li><span class="b">2</span>«Comparando con»: la X quita uno.</li>
+          <li><span class="b">3</span>Tabla: Actual, Δ %, Máx y Mín de cada uno.</li>
+          <li><span class="b">4</span>Correlación: 1 se mueven juntos, −1 opuestos.</li>
+          <li><span class="b">5</span>Al comparar, la escala es % de cambio desde el inicio.</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="timer"></i> Comparador y planificaciones</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="adm_comparador" data-p="25,25;86,58;50,82"><img src="capturas/adm_comparador.jpg" alt="Comparador de emergencias"></figure>
+      <div class="paso-txt"><span class="n-grande">7</span><div>
+        <h4>Mira el tiempo que se ahorra</h4>
+        <p>Compara noticias reales de interrupciones contra lo que tardaría MetroCore.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Minutos, viajes y recaudación protegidos.</li>
+          <li><span class="b">2</span>Descarga la tabla en CSV.</li>
+          <li><span class="b">3</span>Barras: noticia vs. MetroCore.</li>
+        </ul>
+        <div class="ojo"><i data-i="circle-help"></i><span>Es un cálculo orientativo del equipo, no pérdidas oficiales.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_planes" data-p="23,46;45,58;50,92"><img src="capturas/adm_planes.jpg" alt="Planificaciones"></figure>
+      <div class="paso-txt"><span class="n-grande">8</span><div>
+        <h4>Sube la planificación maestra</h4>
+        <p>Se reparte sola por empresa a la bandeja de cada supervisor.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Aprueba o rechaza pedidos de los supervisores.</li>
+          <li><span class="b">2</span>Subir planificación (PDF, Excel, CSV o JSON).</li>
+          <li><span class="b">3</span>Toca «Elegir documento».</li>
+        </ul>
+      </div></div>
+    </article>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="database"></i> Datos y Power BI</h3>
+  <div class="pasos">
+    <article class="paso">
+      <figure class="cap" data-cap="adm_datos_1" data-m="1" data-p="40,18;50,53"><img src="capturas/adm_datos_1.jpg" alt="Importar Excel o CSV"></figure>
+      <div class="paso-txt"><span class="n-grande">9</span><div>
+        <h4>Carga nuevos datos</h4>
+        <p>No necesitas crear tareas para subir historial.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>Importar: arrastra o elige el archivo.</li>
+          <li><span class="b">2</span>Filtra por operadora.</li>
+          <li><span class="b">3</span>Excel oficial (hojas «AVISOS DE FALLA» u «OT»), CSV o JSON.</li>
+        </ul>
+        <div class="ojo"><i data-i="triangle-alert"></i><span>Si una fila viene incompleta o rara, la app te avisa fila por fila.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_datos_2" data-m="1,2" data-p="50,85"><img src="capturas/adm_datos_2.jpg" alt="Exportar para Power BI"></figure>
+      <div class="paso-txt"><span class="n-grande">10</span><div>
+        <h4>Exporta a Power BI</h4>
+        <p>Descarga el archivo y ábrelo en Power BI Desktop.</p>
+        <ul class="claves">
+          <li><span class="b">1</span>historial_mantenimientos.csv.</li>
+          <li><span class="b">2</span>Dataset limpio, listo para graficar.</li>
+          <li><span class="b">3</span>«Restaurar datos demo» borra lo importado en ese equipo.</li>
+        </ul>
+        <div class="ojo"><i data-i="workflow"></i><span>Paso a paso completo en el <a href="#diagramas">diagrama 4</a>.</span></div>
+      </div></div>
+    </article>
+    <article class="paso ancho">
+      <figure class="cap pc" data-cap="adm_powerbi_pc" data-orden="1;2;3;59.4,68.6"><img src="capturas/adm_powerbi_pc.jpg" alt="Panel de Power BI conectado dentro de MetroCore"></figure>
+      <div class="paso-txt"><span class="n-grande">11</span><div>
+        <h4>Mira el panel de Power BI dentro de MetroCore</h4>
+        <p>El enlace del panel del equipo ya está listo. Solo se pega una vez por equipo.</p>
+        <ul class="claves" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <li><span class="b">1</span>Pega el enlace de inserción del informe.</li>
+          <li><span class="b">2</span>Toca «Guardar URL».</li>
+          <li><span class="b">3</span>«Abrir Power BI» lo abre en otra pestaña.</li>
+          <li><span class="b">4</span>Toca «Iniciar sesión» con la cuenta que tiene acceso al informe.</li>
+        </ul>
+        <div class="ojo"><i data-i="circle-help"></i><span>Sin iniciar sesión, Power BI no muestra los gráficos. Si tu cuenta no tiene permiso, pide acceso al dueño del informe.</span></div>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_flujo"><img src="capturas/adm_flujo.jpg" alt="Cómo funciona MetroCore"></figure>
+      <div class="paso-txt"><span class="n-grande">12</span><div>
+        <h4>Explica el sistema en 8 pasos</h4>
+        <p>«Cómo funciona» muestra el recorrido del plan al informe aprobado. Úsalo para capacitar.</p>
+      </div></div>
+    </article>
+    <article class="paso">
+      <figure class="cap" data-cap="adm_hermes" data-p="50,33"><img src="capturas/adm_hermes.jpg" alt="Hermes del Administrativo"></figure>
+      <div class="paso-txt"><span class="n-grande">13</span><div>
+        <h4>Hermes para toda la red</h4>
+        <p>Busca en los informes de las tres operadoras. Más abajo: ranking de riesgo por pieza y simulador costo-beneficio.</p>
+        <ul class="claves"><li><span class="b">1</span>Escribe la falla o un hallazgo.</li></ul>
+      </div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= DIAGRAMAS ================= -->
+<section class="seccion" id="diagramas">
+  <h2 class="titulo-sec"><span class="num"><i data-i="workflow"></i></span>Diagramas de flujo</h2>
+  <p class="bajada">Los cuatro recorridos más usados. El color dice quién lo hace.</p>
+  <div class="chips" style="margin:-8px 0 18px">
+    <span class="chip" style="background:var(--rojo);color:#fff">Operador o mantenedor</span>
+    <span class="chip azul">Supervisor</span>
+    <span class="chip osc">Administrativo</span>
+    <span class="chip" style="background:#a16207;color:#fff">Fuera de la app</span>
+  </div>
+
+  <div class="tarjeta diagrama">
+    <h3><span class="n">1</span>Tu turno con break</h3>
+    <p>El turno y el break se definen en tu perfil. La app te los muestra y te avisa.</p>
+    <div class="flujo">
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="log-out"></i></div><b>Entra con tu rol</b><small>y tu operadora</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="clock"></i></div><b>Mira tu turno</b><small>«En curso» = puedes trabajar</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="flame"></i></div><b>Abre la tarea prioritaria</b><small>y luego las demás</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo decision"><span class="quien" style="background:#b45309">App</span><div class="ic"><i data-i="coffee"></i></div><b>Llega tu break</b><small>Aviso ámbar: «Estás en tu break»</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="play"></i></div><b>Retoma al terminar</b><small>Progreso del turno: hechas / total</small></div>
+    </div>
+    <div class="rama"><span><i data-i="calendar-plus"></i> El supervisor define turno y break al crear una tarea sin persona asignada.</span></div>
+  </div>
+
+  <div class="tarjeta diagrama">
+    <h3><span class="n">2</span>Cerrar un mantenimiento y generar el informe</h3>
+    <p>Del botón «Abrir» al informe aprobado.</p>
+    <div class="flujo">
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="play"></i></div><b>Abrir + Iniciar ahora</b><small>la tarea pasa a «en progreso»</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="clipboard-list"></i></div><b>Checklist</b><small>No cumple u Observación → hallazgo</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="camera"></i></div><b>Foto + Terminar ahora</b><small>y observaciones</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="file-text"></i></div><b>Generar informe</b><small>firma de Entrega automática</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo sup"><span class="quien">Supervisor</span><div class="ic"><i data-i="stamp"></i></div><b>Recepción → Verificación → Aprobación</b><small>en Bandeja, en ese orden</small></div>
+    </div>
+    <div class="rama">
+      <span><i data-i="triangle-alert"></i> Sin horas, o con duración fuera de 1 min – 12 h, no se guarda.</span>
+      <span><i data-i="printer"></i> «Imprimir / Guardar PDF» para tener el archivo.</span>
+    </div>
+  </div>
+
+  <div class="tarjeta diagrama">
+    <h3><span class="n">3</span>Planificar tareas como supervisor</h3>
+    <p>Dos caminos: desde la planificación maestra o creando la tarea tú mismo.</p>
+    <div class="flujo">
+      <div class="nodo adm"><span class="quien">Administrativo</span><div class="ic"><i data-i="file-up"></i></div><b>Sube la planificación maestra</b><small>PDF, Excel, CSV o JSON</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo sup"><span class="quien">Supervisor</span><div class="ic"><i data-i="inbox"></i></div><b>Bandeja: tareas por asignar</b><small>solo las de tu empresa</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo sup"><span class="quien">Supervisor</span><div class="ic"><i data-i="users"></i></div><b>Elige persona</b><small>o crea una tarea en Plan</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo decision"><span class="quien" style="background:#b45309">App</span><div class="ic"><i data-i="triangle-alert"></i></div><b>¿Choca con otro trabajo?</b><small>vía, energía o misma persona</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo"><span class="quien">Operador</span><div class="ic"><i data-i="clipboard-list"></i></div><b>La ve en Actividades</b><small>con su checklist</small></div>
+    </div>
+    <div class="rama">
+      <span><i data-i="circle-check"></i> Sin choque: se asigna al tocar «Validar y asignar».</span>
+      <span><i data-i="triangle-alert"></i> Con choque: cambia el horario o toca «Asignar a pesar del conflicto».</span>
+    </div>
+  </div>
+
+  <div class="tarjeta diagrama">
+    <h3><span class="n">4</span>Exportar a Power BI</h3>
+    <p>Del botón de descarga al panel dentro de MetroCore.</p>
+    <div class="flujo">
+      <div class="nodo adm"><span class="quien">Administrativo</span><div class="ic"><i data-i="database"></i></div><b>Datos y Power BI</b><small>elige operadora o todas</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo adm"><span class="quien">Administrativo</span><div class="ic"><i data-i="download"></i></div><b>Descarga el CSV</b><small>historial o dataset limpio</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo ext"><span class="quien">Power BI</span><div class="ic" style="background:#fef3c7;color:#a16207"><i data-i="upload"></i></div><b>Obtener datos → Texto/CSV</b><small>arma el panel y publícalo</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo ext"><span class="quien">Power BI</span><div class="ic" style="background:#fef3c7;color:#a16207"><i data-i="send"></i></div><b>Archivo → Insertar informe</b><small>copia el enlace https://</small></div>
+      <div class="flecha"><i data-i="arrow-right"></i></div>
+      <div class="nodo adm"><span class="quien">Administrativo</span><div class="ic"><i data-i="monitor"></i></div><b>Pega la URL y Guardar URL</b><small>inicia sesión y el panel se ve en MetroCore</small></div>
+    </div>
+    <div class="rama"><span><i data-i="circle-help"></i> ¿Panel en blanco? Usa «Abrir Power BI» para verlo en otra pestaña.</span></div>
+  </div>
+</section>
+
+<!-- ================= LEYENDA ================= -->
+<section class="seccion" id="leyenda">
+  <h2 class="titulo-sec"><span class="num"><i data-i="eye"></i></span>Semáforo de piezas e íconos</h2>
+  <p class="bajada">El color de una pieza depende de cuánta vida útil le queda.</p>
+  <div class="semaforo">
+    <div class="luz"><span class="bola" style="background:var(--verde)"></span><div><b>Verde · Óptimo</b><span>Más de 50 % de vida útil. Sigue el plan normal.</span></div></div>
+    <div class="luz"><span class="bola" style="background:var(--ambar)"></span><div><b>Ámbar · Vigilar</b><span>Entre 31 % y 50 %. Programa la intervención.</span></div></div>
+    <div class="luz"><span class="bola" style="background:var(--rojo-sem)"></span><div><b>Rojo · Crítico</b><span>30 % o menos. Alerta: reemplaza o interviene.</span></div></div>
+  </div>
+  <div class="tarjeta" style="margin-top:14px">
+    <b>Vida útil restante de la pieza</b>
+    <div class="barra-vida">
+      <span class="alerta">Alerta al 30 %</span>
+      <span class="t" style="left:0;transform:none">0 %</span><span class="t" style="left:30%">30 %</span><span class="t" style="left:50%">50 %</span><span class="t" style="right:0;left:auto;transform:none">100 %</span>
+    </div>
+    <p style="margin:0;color:var(--suave);font-size:14.5px">Al marcar «Se reemplazó la pieza» en el informe, la vida útil vuelve a 100 %.</p>
+  </div>
+
+  <h3 class="sub-sec"><i data-i="eye"></i> Íconos de la app</h3>
+  <div class="iconos">
+    <div class="icono"><span class="c"><i data-i="clipboard-list"></i></span><div><b>Actividades</b><span>Tus tareas del turno</span></div></div>
+    <div class="icono"><span class="c"><i data-i="file-text"></i></span><div><b>Informes</b><span>Informes cerrados</span></div></div>
+    <div class="icono"><span class="c"><i data-i="calendar-plus"></i></span><div><b>Plan</b><span>Planificación del supervisor</span></div></div>
+    <div class="icono"><span class="c"><i data-i="inbox"></i></span><div><b>Bandeja</b><span>Por asignar, por firmar, por confirmar</span></div></div>
+    <div class="icono"><span class="c"><i data-i="radio"></i></span><div><b>Cuadrilla y radio</b><span>Quién tiene señal</span></div></div>
+    <div class="icono"><span class="c"><i data-i="box"></i></span><div><b>Visor 3D</b><span>Piezas con semáforo</span></div></div>
+    <div class="icono"><span class="c"><i data-i="chart-column"></i></span><div><b>KPIs</b><span>Indicadores</span></div></div>
+    <div class="icono"><span class="c r"><i data-i="sparkles"></i></span><div><b>Hermes</b><span>Búsqueda de fallas parecidas</span></div></div>
+    <div class="icono"><span class="c"><i data-i="map"></i></span><div><b>Mapa de la línea</b><span>15 estaciones y TYC</span></div></div>
+    <div class="icono"><span class="c"><i data-i="timer"></i></span><div><b>Comparador</b><span>Tiempo ahorrado</span></div></div>
+    <div class="icono"><span class="c"><i data-i="file-lock-2"></i></span><div><b>Planificaciones</b><span>Documento maestro</span></div></div>
+    <div class="icono"><span class="c"><i data-i="database"></i></span><div><b>Datos y Power BI</b><span>Importar y exportar</span></div></div>
+    <div class="icono"><span class="c r"><i data-i="megaphone"></i></span><div><b>Reportar incidencia</b><span>Aviso a Administración</span></div></div>
+    <div class="icono"><span class="c r"><i data-i="flame"></i></span><div><b>Tarea más prioritaria</b><span>Atiéndela primero</span></div></div>
+    <div class="icono"><span class="c v"><i data-i="signal"></i></span><div><b>Conectado</b><span>Recibes alertas al instante</span></div></div>
+    <div class="icono"><span class="c am"><i data-i="wifi-off"></i></span><div><b>Sin señal</b><span>Se guarda en el celular</span></div></div>
+    <div class="icono"><span class="c"><i data-i="mic"></i></span><div><b>Dictar</b><span>Habla en lugar de escribir</span></div></div>
+    <div class="icono"><span class="c"><i data-i="camera"></i></span><div><b>Foto</b><span>Evidencia del trabajo</span></div></div>
+    <div class="icono"><span class="c"><i data-i="history"></i></span><div><b>Antecedentes</b><span>Últimas 4 intervenciones</span></div></div>
+    <div class="icono"><span class="c am"><i data-i="triangle-alert"></i></span><div><b>Alerta o conflicto</b><span>Revisa antes de seguir</span></div></div>
+  </div>
+  <h3 class="sub-sec"><i data-i="eye"></i> Etiquetas de una tarea</h3>
+  <div class="chips">
+    <span class="pildora" style="background:#f1f5f9;color:#475569">pendiente</span>
+    <span class="pildora" style="background:#dbeafe;color:#1d4ed8">en progreso</span>
+    <span class="pildora" style="background:#dcfce7;color:#15803d">completada</span>
+    <span class="pildora" style="background:#fee2e2;color:#b91c1c">prioridad alta</span>
+    <span class="pildora" style="background:#fef3c7;color:#92400e">ocupa vía</span>
+    <span class="pildora" style="background:#fef3c7;color:#92400e">corte de energía</span>
+  </div>
+</section>
+
+<!-- ================= KPIs ================= -->
+<section class="seccion" id="kpis">
+  <h2 class="titulo-sec"><span class="num"><i data-i="chart-column"></i></span>Guía rápida de KPIs</h2>
+  <p class="bajada">13 indicadores en 5 grupos. Cada tarjeta: qué mide, fórmula y meta.</p>
+
+  <div class="tarjeta">
+    <b style="font-size:18px">Cómo leer cualquier gráfico</b>
+    <div class="lectura">
+      <div><b>Máx ▼</b><span>El valor más alto del rango que ves. Una flecha lo marca en el gráfico.</span></div>
+      <div><b>Mín ▲</b><span>El valor más bajo del rango. También con flecha.</span></div>
+      <div><b>Actual</b><span>El último valor, con su fecha.</span></div>
+      <div><b>Δ %</b><span>Cuánto cambió desde el inicio del rango. ▲ subió, ▼ bajó.</span></div>
+    </div>
+    <ul class="claves">
+      <li><span class="b" style="background:var(--verde);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--verde)">✓</span><b>Cumple</b>&nbsp;: está en la meta.</li>
+      <li><span class="b" style="background:var(--ambar);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ambar)">!</span><b>Cerca</b>&nbsp;: le falta poco.</li>
+      <li><span class="b" style="background:var(--rojo-sem);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--rojo-sem)">✕</span><b>Fuera de meta</b>&nbsp;: hay que actuar.</li>
+      <li><span class="b">↕</span>Subir no siempre es bueno: en tiempos y fallas, <b>bajar</b> es lo bueno. La ficha dice «Mejor sentido».</li>
+      <li><span class="b">sim</span>La etiqueta «sim.» indica datos de la demo, no avisos reales.</li>
+      <li><span class="b">1S</span>1S, 2S, Todo acotan el rango visible. Máx y Mín se recalculan al hacer zoom.</li>
+    </ul>
+  </div>
+
+  <div class="cat">Confiabilidad RAM</div>
+  <div class="kpis">
+    <div class="kpi"><div class="cab"><code>RAM</code><h4>Disponibilidad</h4><span class="meta">≥ 99 %</span></div>
+      <p>Qué parte del tiempo los equipos están funcionando.</p><div class="f">MTBF / (MTBF + MTTR), fallas ALTA</div><div class="s">Sube = mejor · ámbar bajo 98 %</div></div>
+    <div class="kpi"><div class="cab"><code>MTBF</code><h4>Tiempo medio entre fallas</h4><span class="meta">≥ 400 h</span></div>
+      <p>Cuántas horas pasan, en promedio, entre una falla grave y otra.</p><div class="f">horas del periodo × activos con falla ALTA / fallas ALTA</div><div class="s">Sube = mejor</div></div>
+    <div class="kpi"><div class="cab"><code>MTTR</code><h4>Tiempo medio de reparación</h4><span class="meta">≤ 4 h</span></div>
+      <p>Cuánto tardas en promedio en reparar una falla grave.</p><div class="f">promedio (entrega − aviso) de fallas ALTA</div><div class="s">Baja = mejor</div></div>
+  </div>
+  <div class="cat">Cumplimiento</div>
+  <div class="kpis">
+    <div class="kpi"><div class="cab"><code>C1</code><h4>Plan preventivo</h4><span class="meta">≥ 95 %</span></div>
+      <p>Cuántos preventivos vencidos se hicieron.</p><div class="f">preventivos completados / preventivos programados vencidos</div><div class="s">Sube = mejor · semanal</div></div>
+    <div class="kpi"><div class="cab"><code>C2</code><h4>Fallas resueltas a tiempo</h4><span class="meta">≥ 90 %</span></div>
+      <p>Avisos atendidos dentro del tiempo meta: ALTA 4 h · MEDIA 48 h · BAJA 96 h.</p><div class="f">avisos a tiempo / avisos con tiempos válidos</div><div class="s">Sube = mejor</div></div>
+    <div class="kpi"><div class="cab"><code>C8</code><h4>No conformidades</h4><span class="meta">≤ 5 %</span></div>
+      <p>Informes con alguna no conformidad o un «No cumple».</p><div class="f">informes con NC o ítem NOK / informes del periodo</div><div class="s">Baja = mejor · semanal</div></div>
+  </div>
+  <div class="cat">Tiempos y pendientes</div>
+  <div class="kpis">
+    <div class="kpi"><div class="cab"><code>C3</code><h4>Atención ALTA, mediana</h4><span class="meta">≤ 4 h</span></div>
+      <p>El tiempo típico entre el aviso y la entrega de una falla grave.</p><div class="f">mediana de horas (entrega − aviso), fallas ALTA</div><div class="s">Baja = mejor</div></div>
+    <div class="kpi"><div class="cab"><code>C4</code><h4>Avisos abiertos</h4><span class="meta">0 ALTA &gt; 24 h</span></div>
+      <p>Cuántos avisos siguen sin cerrar al corte.</p><div class="f">avisos sin cerrar al corte</div><div class="s">Baja = mejor · el estado lo dan los ALTA de más de 24 h</div></div>
+  </div>
+  <div class="cat">Calidad y recurrencia</div>
+  <div class="kpis">
+    <div class="kpi"><div class="cab"><code>C5</code><h4>Reincidencia a 7 días</h4><span class="meta">≤ 10 %</span></div>
+      <p>Fallas que vuelven en el mismo equipo en una semana.</p><div class="f">fallas repetidas en ≤ 7 días / fallas cerradas</div><div class="s">Baja = mejor</div></div>
+    <div class="kpi"><div class="cab"><code>C6</code><h4>Activos recurrentes</h4><span class="meta">bajar mes a mes</span></div>
+      <p>Cuánto de los avisos viene de equipos que fallan seguido.</p><div class="f">avisos de activos con ≥ 3 avisos en 30 días / avisos</div><div class="s">Baja = mejor · sin meta fija</div></div>
+    <div class="kpi"><div class="cab"><code>C9</code><h4>Calidad del registro</h4><span class="meta">≥ 95 %</span></div>
+      <p>Avisos bien llenados: fechas en orden y menos de 60 días.</p><div class="f">avisos con aviso, inicio y entrega en orden / avisos</div><div class="s">Sube = mejor</div></div>
+  </div>
+  <div class="cat">Eficiencia y costos</div>
+  <div class="kpis">
+    <div class="kpi"><div class="cab"><code>EF</code><h4>Índice de eficiencia</h4><span class="meta">≥ 85 %</span></div>
+      <p>Mezcla cumplimiento, puntualidad y calidad del trabajo.</p><div class="f">cumplimiento + puntualidad (planificado / real) + calidad</div><div class="s">Sube = mejor · semanal</div></div>
+    <div class="kpi"><div class="cab"><code>BC</code><h4>Ahorro vs costo preventivo</h4><span class="meta">retorno &gt; 1</span></div>
+      <p>Si el preventivo se paga solo. Barras = costo; línea = ahorro.</p><div class="f">retorno = ahorro estimado / costo preventivo del mes</div><div class="s">Sube = mejor · mensual · no se superpone en «Comparar»</div></div>
+  </div>
+  <div class="ojo" style="margin-top:14px"><i data-i="circle-help"></i><span>En la app, toca cualquier indicador o «Ver de dónde sale» para ver los registros que lo forman. Costos y ciclos de vida son supuestos del equipo.</span></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="seccion" id="faq">
+  <h2 class="titulo-sec"><span class="num"><i data-i="circle-help"></i></span>Preguntas frecuentes y problemas</h2>
+  <p class="bajada">Respuestas a los problemas más comunes en campo.</p>
+
+  <details class="faq" open><summary><span class="q"><i data-i="wifi-off"></i></span>Estoy sin señal en el túnel. ¿Pierdo mi trabajo?</summary>
+    <div class="r"><ol>
+      <li>No. Sigue llenando el checklist y genera el informe normal.</li>
+      <li>Se guarda en tu celular. Arriba verás «Sin red · local».</li>
+      <li>Al volver la señal, se sube solo. No cierres sesión antes.</li>
+      <li>Las alertas no te llegan sin señal: tu supervisor te avisa por radio.</li>
+    </ol></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="camera"></i></span>La foto no sube</summary>
+    <div class="r"><ul>
+      <li><b>«No se pudo leer la imagen»</b>: usa una foto JPG o PNG.</li>
+      <li><b>«Comprimiendo foto…» se queda</b>: espera unos segundos; no toques «Generar informe» mientras tanto.</li>
+      <li><b>«Supera el límite de 1 MB»</b>: toma una foto más simple o quita la foto y vuelve a intentar.</li>
+      <li><b>No se abre la cámara</b>: da permiso de cámara al navegador. También puedes adjuntar una foto de la galería.</li>
+      <li>La app achica la foto sola (800 px). Pesa unos 20–60 KB.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="triangle-alert"></i></span>Me salió la alerta del 30 %. ¿Qué hago?</summary>
+    <div class="r"><ol>
+      <li>La pieza tiene 30 % o menos de vida útil: está en rojo.</li>
+      <li><b>Supervisor</b>: abre Visor 3D, toca la pieza y crea una tarea de reemplazo o intervención en Plan.</li>
+      <li><b>Operador</b>: haz la tarea. Si cambias la pieza, marca «Se reemplazó la pieza».</li>
+      <li>Con eso vuelve a 100 % y sale del rojo.</li>
+    </ol></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="file-text"></i></span>No me deja generar el informe</summary>
+    <div class="r"><ul>
+      <li><b>«Registra la hora de inicio y la hora de fin»</b>: toca Iniciar ahora y Terminar ahora.</li>
+      <li><b>«La duración debe ser entre 1 min y 12 h»</b>: revisa que la hora de fin sea después de la de inicio.</li>
+      <li><b>«Escribe o dicta el hallazgo»</b>: cada «No cumple» u «Observación» necesita su texto.</li>
+      <li><b>«Describe en observaciones…»</b>: si hay «No cumple», escribe también las observaciones.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="clipboard-list"></i></span>No veo mis tareas</summary>
+    <div class="r"><ul>
+      <li>Revisa que entraste con tu operadora (el chip junto a MetroCore).</li>
+      <li>Solo ves las de hoy y las que tienes pendientes.</li>
+      <li>Si sigue vacío, pide a tu supervisor que te asigne desde Bandeja o Plan.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="mic"></i></span>El dictado no funciona</summary>
+    <div class="r"><ul>
+      <li>Da permiso de micrófono al navegador.</li>
+      <li>Algunos navegadores no permiten dictado o lo necesitan con red. Usa «Adjunta una nota de voz» y escribe el texto después.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="stamp"></i></span>No puedo firmar un informe</summary>
+    <div class="r"><ul>
+      <li>Las firmas van en orden: Entrega → Recepción → Verificación → Aprobación.</li>
+      <li>Si sale «La etapa pendiente es…», firma primero esa.</li>
+      <li>Si el operador no cerró el trabajo, aún no se puede firmar.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="chart-column"></i></span>Un KPI dice «Sin datos en este periodo»</summary>
+    <div class="r"><ul>
+      <li>Cambia el periodo (Mes, Trimestre…) o usa las flechas para ir a uno con datos.</li>
+      <li>«Periodo muy corto para este KPI»: elige uno más largo.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="monitor"></i></span>El panel de Power BI sale en blanco</summary>
+    <div class="r"><ul>
+      <li>La URL debe empezar con https://.</li>
+      <li>Si pide iniciar sesión, toca «Iniciar sesión» y entra con la cuenta que tiene acceso al informe.</li>
+      <li>Si sale en blanco o «rechazó la conexión», el navegador bloquea la inserción. Toca «Abrir Power BI».</li>
+      <li>La URL se guarda solo en ese equipo.</li>
+    </ul></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="upload"></i></span>¿Cómo cargo nuevos datos y actualizo la información?</summary>
+    <div class="r"><ol>
+      <li>Entra como Administrativo → Datos y Power BI.</li>
+      <li>Arrastra el Excel oficial (hojas «AVISOS DE FALLA» u «OT»), historial_mantenimientos.csv o catalogo_metro.json.</li>
+      <li>Lee los avisos por fila y corrige lo que falte.</li>
+      <li>KPIs, mapa y Hermes se actualizan solos. Para Power BI, vuelve a descargar el CSV y pulsa «Actualizar» en Power BI.</li>
+      <li>La planificación va en Planificaciones, no en Datos.</li>
+    </ol></div></details>
+
+  <details class="faq"><summary><span class="q"><i data-i="cloud-off"></i></span>Los cambios no aparecen en otro celular</summary>
+    <div class="r"><ul>
+      <li>Si arriba dice <b>Local</b>, no hay nube: cada equipo guarda lo suyo.</li>
+      <li>Para compartir en vivo, el equipo técnico debe configurar Firebase. Entonces dirá «Nube · en vivo».</li>
+    </ul></div></details>
+
+  <h3 class="sub-sec"><i data-i="triangle-alert"></i> Límites actuales</h3>
+  <ul class="lim tarjeta" style="margin:0;padding:16px 16px 16px 34px">
+    <li>El acceso por rol es de demostración: en producción cada persona entraría con su propia cuenta.</li>
+    <li>Costos, ciclos de vida y planes de mantenimiento son supuestos del equipo.</li>
+    <li>Hermes busca por palabras y sinónimos; no es un modelo de lenguaje.</li>
+    <li>Con pocos meses de historia, las proyecciones son orientativas.</li>
+    <li>El mapa de la línea es esquemático; el visor 3D usa modelos reales solo en algunas piezas.</li>
+    <li>Sin Firebase, los datos viven solo en el equipo donde se cargan.</li>
+  </ul>
+</section>
+
+<!-- ================= HOJAS RESUMEN ================= -->
+<section class="seccion" id="hojas">
+  <h2 class="titulo-sec"><span class="num"><i data-i="printer"></i></span>Hojas resumen por rol</h2>
+  <p class="bajada">Imprime este manual (Ctrl + P → Guardar como PDF): cada hoja sale en una página.</p>
+
+  <div class="hoja op">
+    <div class="banner"><svg class="montanas" data-montanas="41" data-alto="44" data-picos="16"></svg>
+      <div class="banner-contenido"><span class="ico"><i data-i="hard-hat"></i></span><div><h3>Operador o mantenedor</h3><small>Resumen de una página · MetroCore</small></div></div></div>
+    <div class="hoja-cuerpo">
+      <div><h5>Tu turno, en 8 toques</h5>
+        <ol class="acc">
+          <li><span class="n">1</span>Entra: Operador o mantenedor → tu operadora → Entrar.</li>
+          <li><span class="n">2</span>Abre la <b>tarea más prioritaria</b> (recuadro rojo).</li>
+          <li><span class="n">3</span>Toca <b>Iniciar ahora</b>.</li>
+          <li><span class="n">4</span>Marca el checklist: Cumple · No cumple · Observación · No aplica.</li>
+          <li><span class="n">5</span>No cumple u Observación → escribe o dicta el hallazgo.</li>
+          <li><span class="n">6</span>Toma la foto. Toca <b>Terminar ahora</b>.</li>
+          <li><span class="n">7</span>Elige el resultado y escribe las observaciones.</li>
+          <li><span class="n">8</span>Toca <b>Generar informe</b> → Imprimir / Guardar PDF.</li>
+        </ol></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="caja"><p><b><i data-i="megaphone"></i> ¿Algo pasa en la vía?</b></p>Botón rojo «Reportar incidencia» → tipo → estación → qué pasa → Enviar a Administración.</div>
+        <div class="caja"><p><b><i data-i="wifi-off"></i> ¿Sin señal?</b></p>Sigue trabajando. Se guarda en el celular y sube al reconectar. Atento a la radio.</div>
+        <div class="caja"><p><b><i data-i="coffee"></i> Break</b></p>Tu break sale arriba. Se pone ámbar cuando estás en él.</div>
+        <div class="caja"><p><b>Semáforo</b></p><span style="color:var(--verde)">●</span> &gt; 50 % &nbsp; <span style="color:var(--ambar)">●</span> 31–50 % &nbsp; <span style="color:var(--rojo-sem)">●</span> ≤ 30 % alerta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hoja sup">
+    <div class="banner" style="background:linear-gradient(135deg,var(--azul),var(--azul2));border-bottom-color:var(--rojo)"><svg class="montanas" data-montanas="42" data-alto="44" data-picos="16"></svg>
+      <div class="banner-contenido"><span class="ico"><i data-i="shield-check"></i></span><div><h3>Supervisor</h3><small>Resumen de una página · MetroCore</small></div></div></div>
+    <div class="hoja-cuerpo">
+      <div><h5>Tu día, en 8 pasos</h5>
+        <ol class="acc">
+          <li><span class="n">1</span><b>Plan</b>: revisa clima, probabilidad de incidente y estación crítica.</li>
+          <li><span class="n">2</span>Manda personal libre con <b>Asignar</b>.</li>
+          <li><span class="n">3</span><b>Bandeja</b>: asigna las tareas que llegaron de la planificación.</li>
+          <li><span class="n">4</span>Crea tareas en Plan → <b>Validar y asignar</b>.</li>
+          <li><span class="n">5</span>Lee los conflictos: cambia horario o asigna igual.</li>
+          <li><span class="n">6</span>Firma informes: Recepción → Verificación → Aprobación.</li>
+          <li><span class="n">7</span><b>Radio</b>: avisa a quien está sin señal y confírmalo.</li>
+          <li><span class="n">8</span><b>3D</b>: atiende las piezas en rojo (≤ 30 %).</li>
+        </ol></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="caja"><p><b><i data-i="sparkles"></i> Hermes</b></p>Escribe la falla → Top-1 y Top-2 con % de parecido y palabras que coincidieron.</div>
+        <div class="caja"><p><b><i data-i="chart-column"></i> KPIs</b></p>Elige periodo e indicador. Mira Máx, Mín, Actual y Δ %. «+ Comparar» hasta 3.</div>
+        <div class="caja"><p><b><i data-i="triangle-alert"></i> Conflictos</b></p>Misma vía, energía cortada vs. requerida, o la misma persona en dos tareas.</div>
+        <div class="caja"><p><b><i data-i="megaphone"></i> Escalar</b></p>Reportar incidencia o «Reportar a Administración» en el clima.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hoja adm">
+    <div class="banner" style="background:linear-gradient(135deg,#3b4756,#1f2937)"><svg class="montanas" data-montanas="43" data-alto="44" data-picos="16"></svg>
+      <div class="banner-contenido"><span class="ico"><i data-i="chart-line"></i></span><div><h3>Administrativo</h3><small>Resumen de una página · MetroCore</small></div></div></div>
+    <div class="hoja-cuerpo">
+      <div><h5>Tus tareas, en 8 pasos</h5>
+        <ol class="acc">
+          <li><span class="n">1</span><b>Mapa</b>: mira la estación más crítica (barra más alta).</li>
+          <li><span class="n">2</span>Envía la prioridad al supervisor de CAF, ALSTOM o CFMQ.</li>
+          <li><span class="n">3</span><b>Bandeja</b>: confirma alertas e incidencias para que bajen.</li>
+          <li><span class="n">4</span><b>Planificaciones</b>: sube la planificación maestra y aprueba solicitudes.</li>
+          <li><span class="n">5</span><b>KPIs</b>: elige periodo, operadora y categoría.</li>
+          <li><span class="n">6</span><b>Datos</b>: importa Excel oficial, CSV o JSON.</li>
+          <li><span class="n">7</span>Descarga historial_mantenimientos.csv para Power BI.</li>
+          <li><span class="n">8</span>Pega la URL de Power BI → Guardar URL → Iniciar sesión.</li>
+        </ol></div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="caja"><p><b><i data-i="siren"></i> Emergencia</b></p>Mapa → elige escenario → Simular alerta → confírmala en Bandeja. Finalízala desde el clima.</div>
+        <div class="caja"><p><b><i data-i="timer"></i> Comparador</b></p>Noticias reales vs. MetroCore. Descarga el CSV para la presentación.</div>
+        <div class="caja"><p><b><i data-i="workflow"></i> Capacitar</b></p>«Cómo funciona» muestra el recorrido en 8 pasos.</div>
+        <div class="caja"><p><b>Metas clave</b></p>RAM ≥ 99 % · MTTR ≤ 4 h · C1 ≥ 95 % · C2 ≥ 90 % · C8 ≤ 5 %</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  MetroCore (Rielvisor) · Manual de uso · CompuFest 2026, Track 3. Capturas tomadas de la app en modo local con los datos de demostración.
+  Los nombres de personas son ficticios.
+</footer>
+</main>
+
+<a class="ir-arriba" href="#indice" aria-label="Ir al índice">↑</a>
+
+<script>
+const ICONOS={"clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","megaphone":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","calendar-plus":"<path d=\"M16 18h6\"/><path d=\"M16 2v3\"/><path d=\"M19 15v6\"/><path d=\"M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3\"/><path d=\"M3 9h18\"/><path d=\"M8 2v3\"/>","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11\"/>","radio":"<path d=\"M16.247 7.761a6 6 0 0 1 0 8.478\"/><path d=\"M19.075 4.933a10 10 0 0 1 0 14.134\"/><path d=\"M4.925 19.067a10 10 0 0 1 0-14.134\"/><path d=\"M7.753 16.239a6 6 0 0 1 0-8.478\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","file-lock-2":"<path d=\"M4 9.8V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M9 17v-2a2 2 0 0 0-4 0v2\"/><rect width=\"8\" height=\"5\" x=\"3\" y=\"17\" rx=\"1\"/>","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>","workflow":"<rect width=\"8\" height=\"8\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M7 11v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"8\" x=\"13\" y=\"13\" rx=\"2\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9\"/>","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\"/><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\"/><path d=\"m2 2 20 20\"/>","hard-drive":"<path d=\"M10 16h.01\"/><path d=\"M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/><path d=\"M21.946 12.013H2.054\"/><path d=\"M6 16h.01\"/>","signal":"<path d=\"M2 20h.01\"/><path d=\"M7 20v-4\"/><path d=\"M12 20v-8\"/><path d=\"M17 20V8\"/><path d=\"M22 4v16\"/>","signal-zero":"<path d=\"M2 20h.01\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","mic":"<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"/><path d=\"m9 15-1-1\"/><path d=\"m15 15 1-1\"/><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"/><path d=\"m8 19-2 3\"/><path d=\"m16 19 2 3\"/>","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\"/><path d=\"M14 6a6 6 0 0 1 6 6v3\"/><path d=\"M4 15v-3a6 6 0 0 1 6-6\"/><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","chart-line":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"m19 9-5 5-4-4-3 3\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","coffee":"<path d=\"M10 2v2\"/><path d=\"M14 2v2\"/><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"/><path d=\"M6 2v2\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","send":"<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\"/><path d=\"M20.7 3.3 9.34 14.66\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","stamp":"<path d=\"M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13\"/><path d=\"M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z\"/><path d=\"M5 22h14\"/>","cpu":"<path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","type":"<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","smartphone":"<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\"/><path d=\"M12 18h.01\"/>","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\"/><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\"/>","file-up":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 12v6\"/><path d=\"m15 15-3-3-3 3\"/>","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","thermometer":"<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"/>","wifi-off":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>"};
+const MARCAS={"login_1":[[10.1,65.4,79.9,10.1],[10.1,76.5,79.9,10.1],[10.1,87.5,79.9,10.1],[10.1,39.4,30.9,5]],"login_2":[[10.1,75,12.4,4.5],[10.1,81.6,79.9,8.1]],"op_inicio":[[23.1,25.7,59.5,2.5],[8.1,36.6,83.7,2.1],[8.1,48.7,83.7,5.5],[45.5,83.4,51.2,6]],"op_panel":[[11.2,22.1,77.7,2],[7.9,38.5,32.7,2],[7.9,46.5,24.4,2]],"op_turno":[[7.6,16.1,37.3,2],[55.9,16.1,37.3,2],[74.7,55,17.4,5.5],[0,93,50,7]],"op_sin_senal":[[21,18.6,72.2,3],[23.1,27.7,59.5,2.5]],"op_act_1":[[3.3,17,10.3,4.8],[15.5,37.3,76.6,3],[11.4,47,37.8,5.5]],"op_act_2":[[11.4,50.1,37.8,5.5],[11.4,56.6,63,5.3],[76.6,56.6,12,5.5]],"op_act_3":[[15.5,16.3,76.6,3],[7.9,96.4,84.2,5]],"op_act_4":[[7.9,29.7,41,7.8],[51.1,29.7,41,7.8],[7.9,48.3,84.2,5.5]],"op_act_5":[[7.9,34.8,84.2,7.9],[68.8,44.2,23.3,5.5],[51.3,72.3,45.4,5.5]],"op_informe_1":[[27.7,14.7,48.2,4.8],[2.8,14.7,23,4.8]],"op_informe_2":[],"op_informe_3":[],"op_informes":[[50,93,50,7]],"op_incidencia":[[4.6,33.8,44.3,7],[4.6,50.4,90.8,8.4],[30.8,87.8,64.6,5.5]],"sup_plan_1":[[11.2,50.2,77.7,2],[0,93,20,7]],"sup_plan_2":[],"sup_conflictos":[[15.5,16.3,76.6,3]],"sup_trabajos":[[15.5,66,76.6,3]],"sup_crear_1":[[7.9,20.9,84.2,7.9],[7.9,29.8,84.2,7.8],[7.9,38.6,84.2,7.9]],"sup_crear_2":[[7.9,47.6,84.2,7.9],[7.9,74.2,21.7,2.5],[32.2,80.8,59.9,5.5]],"sup_crear_3":[],"sup_bandeja_1":[[15.5,19.1,76.6,3]],"sup_bandeja_2":[[15.5,16.4,76.6,3]],"sup_bandeja_3":[],"sup_cuadrilla":[[15.5,19.1,76.6,3]],"sup_visor_1":[[7.9,23.6,84.2,40.3]],"sup_visor_2":[[7.9,23.6,84.2,40.3]],"sup_visor_3":[[7.9,41,84.2,8.1],[7.9,50.6,84.2,2]],"sup_kpis_movil":[],"sup_hermes_1":[[7.9,25,84.2,5.3]],"sup_hermes_2":[[11.4,16.3,13.2,2.5]],"adm_mapa_1":[],"adm_mapa_2":[],"adm_mapa_3":[[7.9,50.4,84.2,2]],"adm_bandeja":[],"adm_kpis_movil":[],"adm_comparador":[],"adm_planes":[],"adm_datos_1":[[15.5,24.1,78.4,3]],"adm_datos_2":[[7.9,29.9,86,5.5],[7.9,36.5,86,5.5]],"adm_datos_3":[[7.9,98.6,36.6,5.5]],"adm_flujo":[],"adm_hermes":[],"adm_kpis_pc_1":[[35.1,4.9,4,4.4],[28.8,11.4,3.9,4.4],[24.3,28.3,8.1,4],[43.4,49.4,9.5,2],[38.5,43.8,2.2,3.5],[61.1,37.9,3.9,4]],"adm_kpis_pc_2":[[38.5,59.4,2.2,3.5]],"adm_mapa_pc":[],"adm_powerbi_1":[[7.9,20.2,36.6,5.5],[11.2,42.3,77.7,5.5],[7.9,50.9,84.2,5.3],[7.9,57.2,84.2,5.5]],"adm_powerbi_2":[[7.9,46.6,84.2,21.9]],"adm_powerbi_pc":[[23.7,16.7,62.8,7.4],[87.1,16.7,8,7.4],[84.7,0,10.4,5.4],[23.7,29.9,71.4,63.8]]};
+// Texto de las listas en un solo bloque (para que la negrita no se parta en columnas)
+document.querySelectorAll('.claves li, ol.acc li').forEach((li) => {
+  const [marca, ...resto] = [...li.childNodes].filter((n) => n.nodeType === 1 || n.textContent.trim());
+  if (!marca || !resto.length) return;
+  const t = document.createElement('span'); resto.forEach((n) => t.appendChild(n)); li.appendChild(t);
+});
+// Al imprimir o guardar en PDF, todos los desplegables salen abiertos
+const abrirTodo = () => document.querySelectorAll('details').forEach((d) => { d.open = true; });
+window.addEventListener('beforeprint', abrirTodo);
+if (matchMedia) matchMedia('print').addEventListener?.('change', (e) => e.matches && abrirTodo());
+// Íconos
+document.querySelectorAll('i[data-i]').forEach((el) => {
+  const d = ICONOS[el.dataset.i]; if (!d) return;
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+});
+// Montañas rojas facetadas (deterministas por semilla)
+const ROJOS = ['#b91c1c', '#dc2626', '#ef4444', '#991b1b', '#f87171', '#c81e1e', '#e11d48', '#7f1d1d'];
+function azar(s) { s >>>= 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+document.querySelectorAll('svg[data-montanas]').forEach((svg) => {
+  const r = azar(+svg.dataset.montanas), H = +svg.dataset.alto, picos = +svg.dataset.picos, W = 1000, paso = W / picos;
+  const cima = Array.from({ length: picos + 1 }, (_, i) => ({ x: i * paso + (i && i < picos ? (r() - .5) * paso * .6 : 0), y: H * (.05 + r() * .55) }));
+  const medio = Array.from({ length: picos }, (_, i) => ({ x: (cima[i].x + cima[i + 1].x) / 2 + (r() - .5) * paso * .4, y: H * (.55 + r() * .3) }));
+  const c = () => ROJOS[Math.floor(r() * ROJOS.length)];
+  let p = '';
+  for (let i = 0; i < picos; i++) {
+    const a = cima[i], b = cima[i + 1], m = medio[i];
+    for (const [pts, op] of [[`${a.x},${H} ${a.x},${a.y} ${m.x},${m.y}`, .85], [`${a.x},${a.y} ${b.x},${b.y} ${m.x},${m.y}`, .75], [`${b.x},${H} ${b.x},${b.y} ${m.x},${m.y}`, .9], [`${a.x},${H} ${m.x},${m.y} ${b.x},${H}`, 1]]) {
+      const col = c(); p += `<polygon points="${pts}" fill="${col}" fill-opacity="${(op + r() * .15).toFixed(2)}" stroke="${col}" stroke-width=".6"/>`;
+    }
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none'); svg.style.height = H + 'px'; svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = p;
+});
+// Silueta del tren
+const TREN = `<rect x="4" y="10" width="250" height="104" rx="14" stroke="#fff" stroke-width="3"/>
+<rect x="22" y="26" width="46" height="24" rx="5" fill="#fff" fill-opacity=".55"/><rect x="82" y="26" width="46" height="24" rx="5" fill="#fff" fill-opacity=".55"/>
+<rect x="190" y="26" width="46" height="24" rx="5" fill="#fff" fill-opacity=".55"/><rect x="138" y="20" width="22" height="92" rx="3" stroke="#fff" stroke-width="2.5"/>
+<rect x="160" y="20" width="22" height="92" rx="3" stroke="#fff" stroke-width="2.5"/><path d="M266 10 H470 Q512 12 514 70 V114 H266 Z" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="282" y="26" width="46" height="24" rx="5" fill="#fff" fill-opacity=".55"/><rect x="400" y="26" width="46" height="24" rx="5" fill="#fff" fill-opacity=".55"/>
+<path d="M470 22 Q500 26 504 62 H470 Z" fill="#fff" fill-opacity=".55"/><rect x="344" y="20" width="22" height="92" rx="3" stroke="#fff" stroke-width="2.5"/>
+<rect x="366" y="20" width="22" height="92" rx="3" stroke="#fff" stroke-width="2.5"/>
+${[40, 90, 170, 220, 300, 350, 430, 480].map((x) => `<circle cx="${x}" cy="122" r="9" stroke="#fff" stroke-width="2.5"/>`).join('')}<path d="M0 136 H520" stroke="#fff" stroke-width="3"/>`;
+document.querySelectorAll('svg[data-tren]').forEach((s) => { s.setAttribute('viewBox', '0 0 520 150'); s.setAttribute('fill', 'none'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = TREN; });
+// Marcas numeradas sobre las capturas: caja + círculo + flecha corta hacia el elemento
+document.querySelectorAll('figure.cap').forEach((fig) => {
+  const auto = MARCAS[fig.dataset.cap] || [];
+  const lista = [];
+  const fichas = fig.dataset.orden ? fig.dataset.orden.split(';') : [...(fig.dataset.m || '').split(','), ...(fig.dataset.p || '').split(';')];
+  fichas.filter(Boolean).forEach((t) => {
+    if (t.includes(',')) { const [x, y] = t.split(',').map(Number); lista.push({ punto: [x, y] }); return; }
+    const m = auto[+t - 1]; if (m) { const [x, y, w, h] = m; lista.push({ caja: [Math.max(0, x - 1), Math.max(0, y - .6), Math.min(100, w + 2), h + 1.2] }); }
+  });
+  lista.forEach((m, i) => {
+    const n = document.createElement('span'); n.className = 'marca-num'; n.textContent = i + 1;
+    if (m.caja) {
+      const [x, y, w, h] = m.caja;
+      const c = document.createElement('span'); c.className = 'marca-caja';
+      Object.assign(c.style, { left: x + '%', top: y + '%', width: Math.max(w, 3) + '%', height: Math.max(h, 2) + '%' });
+      fig.appendChild(c);
+      // círculo fuera de la caja, a la izquierda o derecha según el espacio, con flecha hacia ella
+      const izq = x > 14, cx = izq ? Math.max(5, x - 7) : Math.min(95, x + w + 7), cy = Math.min(96, Math.max(4, y + h / 2));
+      const ancho = w > 60 ? true : false;
+      const px = ancho ? Math.min(95, x + w - 4) : cx, py = ancho ? Math.max(4, y - 1) : cy;
+      Object.assign(n.style, { left: px + '%', top: py + '%' });
+      if (!ancho) {
+        const f = document.createElement('span'); f.className = 'marca-flecha';
+        const desde = izq ? cx + 3 : cx - 3, hasta = izq ? x - .5 : x + w + .5;
+        Object.assign(f.style, { left: Math.min(desde, hasta) + '%', top: cy + '%', width: Math.abs(hasta - desde) + '%', transformOrigin: '50% 50%', transform: izq ? 'none' : 'rotate(180deg)' });
+        fig.appendChild(f);
+      }
+    } else {
+      n.classList.add('pulso');
+      Object.assign(n.style, { left: m.punto[0] + '%', top: m.punto[1] + '%' });
+    }
+    fig.appendChild(n);
+  });
+});
+</script>
+</body>
+</html>

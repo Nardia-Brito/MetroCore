@@ -1,0 +1,463 @@
+{
+  "piezas": [
+    {
+      "id_pieza": "bogie_01",
+      "operadora": "CAF",
+      "nombre_visible": "Bogie motor UT-05",
+      "sistema": "Rodadura",
+      "ciclo_vida_km": 600000,
+      "km_actuales": 262000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "freno_01",
+      "operadora": "CAF",
+      "nombre_visible": "Pastillas de freno UT-05",
+      "sistema": "Freno",
+      "ciclo_vida_km": 120000,
+      "km_actuales": 84000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "rueda_01",
+      "operadora": "CAF",
+      "nombre_visible": "Rueda monobloque UT-10",
+      "sistema": "Rodadura",
+      "ciclo_vida_km": 300000,
+      "km_actuales": 247000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "pantografo_01",
+      "operadora": "CAF",
+      "nombre_visible": "Pantógrafo UT-10",
+      "sistema": "Captación de energía",
+      "ciclo_vida_km": 200000,
+      "km_actuales": 118000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "puerta_01",
+      "operadora": "CAF",
+      "nombre_visible": "Mecanismo de puerta EDCU UT-14",
+      "sistema": "Puertas",
+      "ciclo_vida_km": 250000,
+      "km_actuales": 96000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "compresor_01",
+      "operadora": "CAF",
+      "nombre_visible": "Compresor de aire UT-17",
+      "sistema": "Neumática",
+      "ciclo_vida_km": 180000,
+      "km_actuales": 61000,
+      "unidad_vida": "km",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "atp_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Equipo embarcado ATP/ATO UT-05",
+      "sistema": "ATC embarcado",
+      "ciclo_vida_km": 250000,
+      "km_actuales": 198000,
+      "unidad_vida": "horas",
+      "zona": "TYC"
+    },
+    {
+      "id_pieza": "baliza_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Baliza de vía San Francisco",
+      "sistema": "Señalización de vía",
+      "ciclo_vida_km": 100000,
+      "km_actuales": 38000,
+      "unidad_vida": "horas",
+      "zona": "SF"
+    },
+    {
+      "id_pieza": "circuito_via_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Circuito de vía CVMA113",
+      "sistema": "Detección de tren",
+      "ciclo_vida_km": 60000,
+      "km_actuales": 33000,
+      "unidad_vida": "horas",
+      "zona": "MA"
+    },
+    {
+      "id_pieza": "aguja_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Motor de aguja AQU101",
+      "sistema": "Aparatos de vía",
+      "ciclo_vida_km": 200000,
+      "km_actuales": 148000,
+      "unidad_vida": "ciclos",
+      "zona": "QU"
+    },
+    {
+      "id_pieza": "enclavamiento_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Enclavamiento El Labrador",
+      "sistema": "Enclavamiento",
+      "ciclo_vida_km": 120000,
+      "km_actuales": 30000,
+      "unidad_vida": "horas",
+      "zona": "LA"
+    },
+    {
+      "id_pieza": "senal_01",
+      "operadora": "ALSTOM",
+      "nombre_visible": "Señal luminosa Quitumbe",
+      "sistema": "Señales",
+      "ciclo_vida_km": 50000,
+      "km_actuales": 41000,
+      "unidad_vida": "horas",
+      "zona": "QU"
+    },
+    {
+      "id_pieza": "catenaria_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Catenaria rígida tramo El Recreo",
+      "sistema": "Energía de tracción",
+      "ciclo_vida_km": 500000,
+      "km_actuales": 210000,
+      "unidad_vida": "ciclos",
+      "zona": "RE"
+    },
+    {
+      "id_pieza": "subestacion_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Subestación de tracción La Magdalena",
+      "sistema": "Energía de tracción",
+      "ciclo_vida_km": 80000,
+      "km_actuales": 44000,
+      "unidad_vida": "horas",
+      "zona": "MA"
+    },
+    {
+      "id_pieza": "bomba_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Bomba de pozo PB1-MV",
+      "sistema": "Bombeo",
+      "ciclo_vida_km": 20000,
+      "km_actuales": 15800,
+      "unidad_vida": "horas",
+      "zona": "MV"
+    },
+    {
+      "id_pieza": "ventilador_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Ventilador de pozo San Francisco",
+      "sistema": "Ventilación",
+      "ciclo_vida_km": 40000,
+      "km_actuales": 12500,
+      "unidad_vida": "horas",
+      "zona": "SF"
+    },
+    {
+      "id_pieza": "escalera_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Escalera mecánica El Ejido",
+      "sistema": "Electromecánica",
+      "ciclo_vida_km": 30000,
+      "km_actuales": 21900,
+      "unidad_vida": "horas",
+      "zona": "EJ"
+    },
+    {
+      "id_pieza": "cctv_01",
+      "operadora": "CFMQ",
+      "nombre_visible": "Cámara CCTV Iñaquito",
+      "sistema": "Telecomunicaciones",
+      "ciclo_vida_km": 45000,
+      "km_actuales": 9000,
+      "unidad_vida": "horas",
+      "zona": "IN"
+    }
+  ],
+  "planes": [
+    {
+      "id_plan": "PLAN-CAF-FRENO",
+      "operadora": "CAF",
+      "sistema": "Freno",
+      "nombre": "Inspección del sistema de freno",
+      "frecuencia": "mensual",
+      "ocupa_via": false,
+      "requiere_corte_energia": true,
+      "items": [
+        {
+          "id_item": "PLAN-CAF-FRENO-00",
+          "descripcion": "Inmovilizar y señalizar la unidad",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-FRENO-01",
+          "descripcion": "Medir espesor de pastillas",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-FRENO-02",
+          "descripcion": "Revisar discos y fisuras",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-FRENO-03",
+          "descripcion": "Verificar fugas neumáticas y BCU",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-FRENO-04",
+          "descripcion": "Prueba funcional de freno de servicio y emergencia",
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "id_plan": "PLAN-CAF-ROD",
+      "operadora": "CAF",
+      "sistema": "Rodadura",
+      "nombre": "Inspección de bogie y ruedas",
+      "frecuencia": "trimestral",
+      "ocupa_via": false,
+      "requiere_corte_energia": true,
+      "items": [
+        {
+          "id_item": "PLAN-CAF-ROD-00",
+          "descripcion": "Calzar la unidad",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-ROD-01",
+          "descripcion": "Medir perfil y diámetro de rueda",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-ROD-02",
+          "descripcion": "Revisar suspensión y amortiguadores",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-ROD-03",
+          "descripcion": "Verificar par de apriete",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CAF-ROD-04",
+          "descripcion": "Lubricar y registrar hallazgos",
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "id_plan": "PLAN-ALS-VIA",
+      "operadora": "ALSTOM",
+      "sistema": "Detección de tren",
+      "nombre": "Verificación de circuito de vía y balizas",
+      "frecuencia": "mensual",
+      "ocupa_via": true,
+      "requiere_corte_energia": false,
+      "items": [
+        {
+          "id_item": "PLAN-ALS-VIA-00",
+          "descripcion": "Autorización de ingreso a vía del PCC",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-ALS-VIA-01",
+          "descripcion": "Inspeccionar conexiones y cableado",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-ALS-VIA-02",
+          "descripcion": "Medir niveles de señal",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-ALS-VIA-03",
+          "descripcion": "Prueba de ocupación y liberación",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-ALS-VIA-04",
+          "descripcion": "Confirmar restablecimiento con PCC",
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "id_plan": "PLAN-CFM-PB",
+      "operadora": "CFMQ",
+      "sistema": "Bombeo",
+      "nombre": "Mantenimiento de pozos de bombeo (MBP)",
+      "frecuencia": "mensual",
+      "ocupa_via": false,
+      "requiere_corte_energia": false,
+      "items": [
+        {
+          "id_item": "PLAN-CFM-PB-00",
+          "descripcion": "MBP-00 Inicio",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-01",
+          "descripcion": "MBP-01 Accesos",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-02",
+          "descripcion": "MBP-02 Tuberías de impulsión",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-03",
+          "descripcion": "MBP-03 Bombas",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-04",
+          "descripcion": "MBP-04 Cámara de estanqueidad",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-05",
+          "descripcion": "MBP-05 Boyas y sondas",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-06",
+          "descripcion": "MBP-06 Cuadro de control",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-07",
+          "descripcion": "MBP-07 Conmutación de redes",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-08",
+          "descripcion": "MBP-08 Informe",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-PB-09",
+          "descripcion": "MBP-09 Arqueta de descarga",
+          "obligatorio": true
+        }
+      ]
+    },
+    {
+      "id_plan": "PLAN-CFM-CAT",
+      "operadora": "CFMQ",
+      "sistema": "Energía de tracción",
+      "nombre": "Revisión de catenaria rígida",
+      "frecuencia": "semestral",
+      "ocupa_via": true,
+      "requiere_corte_energia": true,
+      "items": [
+        {
+          "id_item": "PLAN-CFM-CAT-00",
+          "descripcion": "Solicitar corte y puesta a tierra",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-CAT-01",
+          "descripcion": "Inspeccionar aisladores y soportes",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-CAT-02",
+          "descripcion": "Medir altura y descentramiento",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-CAT-03",
+          "descripcion": "Revisar desgaste del hilo de contacto",
+          "obligatorio": true
+        },
+        {
+          "id_item": "PLAN-CFM-CAT-04",
+          "descripcion": "Retirar tierras y entregar la zona",
+          "obligatorio": true
+        }
+      ]
+    }
+  ],
+  "fallas_iniciales": [
+    {
+      "id_pieza": "freno_01",
+      "tipo_observacion": "desgaste",
+      "descripcion": "Chirrido al frenar. Balatas con desgaste avanzado en coche M1; se ajusta holgura y se programa reemplazo."
+    },
+    {
+      "id_pieza": "rueda_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Vibración por plano en rueda. Se reperfila en torno y se verifica diámetro."
+    },
+    {
+      "id_pieza": "puerta_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Puerta no cierra, alarma en HMI. Reajuste de sensor y reinicio de EDCU."
+    },
+    {
+      "id_pieza": "bogie_01",
+      "tipo_observacion": "no_conformidad",
+      "descripcion": "Tornillería de bogie con par de apriete fuera de especificación; se corrige y marca."
+    },
+    {
+      "id_pieza": "atp_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Fallo sin conexión ATP en cabina. Descarga de registros y reinicio del equipo embarcado."
+    },
+    {
+      "id_pieza": "atp_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Fallo ATO recurrente: freno de emergencia por extensión de tiempo. Se reemplaza antena ATO."
+    },
+    {
+      "id_pieza": "circuito_via_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Ocupación intempestiva en circuito de vía de Magdalena. Se limpian conexiones y se prueba liberación."
+    },
+    {
+      "id_pieza": "aguja_01",
+      "tipo_observacion": "riesgo_seguridad",
+      "descripcion": "Aguja sin comprobación de posición en Quitumbe. Ajuste de motor y detector, validado con enclavamiento."
+    },
+    {
+      "id_pieza": "senal_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Señal con foco apagado, reemplazo de módulo luminoso."
+    },
+    {
+      "id_pieza": "bomba_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Alarma de bomba fuera de servicio en pozo de Morán Valverde. Se destraba impulsor y revisan boyas."
+    },
+    {
+      "id_pieza": "bomba_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Bomba no arranca por sonda defectuosa; se reemplaza sonda de nivel."
+    },
+    {
+      "id_pieza": "escalera_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Escalera mecánica detenida por pasamanos desalineado; ajuste y prueba en vacío."
+    },
+    {
+      "id_pieza": "cctv_01",
+      "tipo_observacion": "falla",
+      "descripcion": "Cámara sin video por fallo de comunicaciones; se cambia latiguillo de fibra."
+    },
+    {
+      "id_pieza": "catenaria_01",
+      "tipo_observacion": "no_conformidad",
+      "descripcion": "Desgaste del hilo de contacto no registrado en el plan; se levanta no conformidad."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+# Dependencias y builds
+node_modules/
+dist/
+dev-dist/
+*.log
+.DS_Store
+*.bak
+*.tmp
+
+# Credenciales (se versiona solo la plantilla)
+.env
+.env.*
+!.env.example
+
+# Datos operativos privados del Metro (nunca al repositorio)
+datos_privados/
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.rar
+*.zip
+*.7z
+# Plantilla de ejemplo con datos ficticios para Industrial (sí se versiona)
+!docs/plantillas/historial_mantenimientos.csv
+
+# Exportes originales de Mecánica (20–80 MB); en public/models/ van las versiones optimizadas
+modelos_originales/
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Modelos 3D, manifest e íconos de public/ SÍ se versionan:
+#   public/models/*.glb, public/manifest.json, public/icons/*
+
+# Material del Metro: nunca se sube
+/data/
+/datos/
+/outputs/
+/resultados/
+Track_*/
+OneDrive*/
+*.pdf
+*.docx
+*.pptx
+*.pbix
+*.parquet
+*.db
+*.sqlite
+*.mp4
+*.ipynb
+*.png
+*.jpg
+*.jpeg
+!public/icons/*.png
+
+# Manual de uso (entregable): PDF y capturas de la app con datos de demostración
+!docs/manual/*.pdf
+!docs/manual/capturas/*.jpg
+# Presentación final (entregable)
+!docs/presentacion/MetroCore_CompuFest_2026.pdf

@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Identidad MetroCore · Metro de Quito
+   marca  = rojo institucional (#DC2626 / #B91C1C), predominante junto con el blanco
+   acento = azul (#2563EB / #1D4ED8), toques puntuales: Hermes, chips de estado, bordes de énfasis y gráficos.
+   El semáforo de vida útil (verde / ámbar / rojo) se define aparte en utils/piezas.ts. */
+@theme {
+  --color-marca-50: #fef2f2;
+  --color-marca-100: #fee2e2;
+  --color-marca-200: #fecaca;
+  --color-marca-500: #ef4444;
+  --color-marca-600: #dc2626;
+  --color-marca-700: #b91c1c;
+  --color-marca-800: #991b1b;
+  --color-acento-50: #eff6ff;
+  --color-acento-100: #dbeafe;
+  --color-acento-200: #bfdbfe;
+  --color-acento-300: #93c5fd;
+  --color-acento-400: #3b82f6;
+  --color-acento-500: #2563eb;
+  --color-acento-600: #1d4ed8;
+  --color-acento-700: #1e40af;
+  --color-panel: #f8fafc;
+}
+
+:root { color-scheme: light; }
+
+html, body, #root { min-height: 100dvh; }
+
+/* Terminal de KPIs (sección KPIs): plata y blanco con rojo Metro y azul; Manrope para el texto y JetBrains Mono
+   para valores y ejes (fuentes empaquetadas, sin servicios externos). Distribución por ancho del contenedor. */
+.terminal-kpi {
+  --tk-fondo: #EEF0F3; --tk-tarjeta: #FFFFFF; --tk-borde: #DDE1E6; --tk-cuadricula: #F0F2F5;
+  --tk-texto: #0f172a; --tk-suave: #536070; --tk-azul: #0B3D91; --tk-azul-fondo: #0B3D91; --tk-rojo: #C8102E; --tk-sel: #E8EEF9;
+  font-family: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  container-type: inline-size;
+}
+.terminal-kpi .tk-mono, .terminal-kpi.tk-mono { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; }
+.terminal-kpi .tk-verde { color: #15803d; } .terminal-kpi .tk-ambar { color: #b45309; } .terminal-kpi .tk-rojo { color: #b91c1c; } .terminal-kpi .tk-gris { color: var(--tk-suave); }
+.terminal-kpi .tk-pastilla-verde { background: #e7f6ec; } .terminal-kpi .tk-pastilla-amarillo { background: #fdf3e2; }
+.terminal-kpi .tk-pastilla-rojo { background: #fde8e8; } .terminal-kpi .tk-pastilla-gris { background: var(--tk-sel); }
+.tk-panel { display: grid; grid-template-columns: minmax(0, 1fr); }
+.tk-col-lista { display: none; }
+.tk-col-comparacion { border-top-width: 1px; }
+.tk-grafico { flex: none; height: 360px; }
+@container (min-width: 640px) { .tk-grafico { height: 440px; } }
+@container (min-width: 960px) {
+  /* grid-template-rows: minmax(0,1fr) y min-height: 0 evitan que el gráfico crezca más que el panel y se corte. */
+  .tk-panel { grid-template-columns: 262px minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); height: 680px; }
+  .tk-panel > * { min-height: 0; }
+  .tk-col-lista { display: block; }
+  .tk-desplegable { display: none; }
+  .tk-grafico { flex: 1 1 0%; height: auto; }
+  .tk-col-comparacion { border-top-width: 0; border-left-width: 1px; }
+}
+
+body { margin: 0; background: #ffffff; color: #0f172a; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+
+::selection { background: #fecaca; }
+
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+@utility pt-safe { padding-top: env(safe-area-inset-top); }
+
+/* Tarjetas con friso: el contenido queda por encima de la decoración y nunca debajo del friso. */
+.con-friso { position: relative; overflow: hidden; }
+.con-friso-pie { padding-bottom: 2.6rem !important; }
+.con-friso > :not(.friso-poligonal):not(.silueta-vagon) { position: relative; z-index: 1; }
+
+/* Ventana de detalle (indicadores, informes, incidencias) */
+@keyframes subir { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animar-subir { animation: subir .18s ease-out; }
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  /* Solo se imprime el informe, aunque esté dentro del layout. */
+  body * { visibility: hidden; }
+  .area-impresion, .area-impresion * { visibility: visible; }
+  .area-impresion { position: absolute; left: 0; top: 0; width: 100%; max-width: none; border: 0; box-shadow: none; padding: 0; }
+  .area-impresion img { break-inside: avoid; }
+}
+
+/* =====================================================================
+   Modo nocturno (clase .oscuro en <html>). Reglas fuera de @layer: ganan a las utilidades de Tailwind
+   sin cambiar ninguna clase en los componentes. Superficies azul noche, texto claro, rojo y azul vivos.
+   ===================================================================== */
+@media screen {
+  /* Modo claro: el gris más tenue de Tailwind (slate-400) no llega a 4,5:1 sobre blanco; se oscurece para notas pequeñas. */
+  html:not(.oscuro) .text-slate-400 { color: #64748b; }
+  html.oscuro { color-scheme: dark; --aclarar-texto: 58%; }
+  html.oscuro .terminal-kpi {
+    --tk-fondo: #0b1220; --tk-tarjeta: #0f1729; --tk-borde: #24324d; --tk-cuadricula: #172238;
+    --tk-texto: #e2e8f0; --tk-suave: #a7b4c8; --tk-azul: #9db8ff; --tk-azul-fondo: #1d4ed8; --tk-rojo: #fca5a5; --tk-sel: #16274a;
+  }
+  html.oscuro .terminal-kpi .tk-verde { color: #4ade80; } html.oscuro .terminal-kpi .tk-ambar { color: #fbbf24; } html.oscuro .terminal-kpi .tk-rojo { color: #fca5a5; }
+  html.oscuro .terminal-kpi .tk-pastilla-verde { background: rgb(22 163 74 / .16); } html.oscuro .terminal-kpi .tk-pastilla-amarillo { background: rgb(217 119 6 / .18); }
+  html.oscuro .terminal-kpi .tk-pastilla-rojo { background: rgb(220 38 38 / .18); }
+  html.oscuro body { background: #0b1220; color: #e2e8f0; }
+  html.oscuro ::selection { background: #7f1d1d; }
+
+  /* Superficies */
+  html.oscuro .bg-white, html.oscuro .hover\:bg-white:hover { background-color: #111a2e; }
+  html.oscuro .bg-white\/95 { background-color: rgb(17 26 46 / .95); }
+  html.oscuro .bg-panel { background-color: #0f1729; }
+  html.oscuro .bg-slate-50, html.oscuro .hover\:bg-slate-50:hover { background-color: #16213a; }
+  html.oscuro .bg-slate-100, html.oscuro .hover\:bg-slate-100:hover { background-color: #1c2843; }
+  html.oscuro .bg-slate-200 { background-color: #26344f; }
+  html.oscuro .bg-slate-300 { background-color: #334155; }
+
+  /* Texto */
+  html.oscuro .text-slate-900, html.oscuro .text-slate-800 { color: #f1f5f9; }
+  html.oscuro .text-slate-700 { color: #e2e8f0; }
+  html.oscuro .text-slate-600 { color: #cbd5e1; }
+  html.oscuro .text-slate-500 { color: #a7b4c8; }
+  html.oscuro .text-slate-400 { color: #8b9ab1; }
+  html.oscuro .fill-slate-600 { fill: #cbd5e1; }
+  html.oscuro .fill-slate-900 { fill: #f8fafc; }
+  html.oscuro .fill-slate-400 { fill: #94a3b8; }
+
+  /* Bordes, anillos y divisores */
+  html.oscuro .border-slate-200, html.oscuro .border-slate-100 { border-color: #24324d; }
+  html.oscuro .border-slate-300 { border-color: #334462; }
+  html.oscuro .ring-slate-200 { --tw-ring-color: #24324d; }
+  html.oscuro .ring-slate-300 { --tw-ring-color: #334462; }
+  html.oscuro .divide-slate-100 > :not(:last-child), html.oscuro .divide-slate-200 > :not(:last-child) { border-color: #1f2b44; }
+
+  /* Tintes de estado: fondo translúcido y texto claro para mantener el contraste */
+  html.oscuro .bg-marca-50, html.oscuro .hover\:bg-marca-50:hover, html.oscuro .bg-red-50, html.oscuro .bg-rose-100 { background-color: rgb(220 38 38 / .16); }
+  html.oscuro .bg-marca-50\/60 { background-color: rgb(220 38 38 / .12); }
+  html.oscuro .bg-red-100 { background-color: rgb(220 38 38 / .25); }
+  html.oscuro .bg-acento-50, html.oscuro .hover\:bg-acento-50:hover, html.oscuro .bg-sky-50, html.oscuro .bg-sky-100 { background-color: rgb(59 130 246 / .16); }
+  html.oscuro .bg-acento-100 { background-color: rgb(59 130 246 / .25); }
+  html.oscuro .bg-emerald-50 { background-color: rgb(16 185 129 / .14); }
+  html.oscuro .bg-emerald-100 { background-color: rgb(16 185 129 / .24); }
+  html.oscuro .bg-amber-50, html.oscuro .bg-amber-50\/40, html.oscuro .bg-amber-50\/50 { background-color: rgb(245 158 11 / .13); }
+  html.oscuro .bg-amber-100 { background-color: rgb(245 158 11 / .24); }
+  html.oscuro .bg-amber-200 { background-color: rgb(245 158 11 / .35); }
+  html.oscuro .bg-orange-100 { background-color: rgb(249 115 22 / .24); }
+  html.oscuro .text-marca-700, html.oscuro .hover\:text-marca-700:hover, html.oscuro .text-red-700, html.oscuro .text-red-800, html.oscuro .text-marca-800,
+  html.oscuro .text-rose-700, html.oscuro .text-red-600 { color: #fca5a5; }
+  html.oscuro .text-marca-600 { color: #f87171; }
+  html.oscuro .text-acento-700, html.oscuro .text-acento-600, html.oscuro .text-sky-700, html.oscuro .text-sky-800 { color: #93c5fd; }
+  html.oscuro .text-emerald-700, html.oscuro .text-emerald-800, html.oscuro .text-emerald-900, html.oscuro .text-emerald-600 { color: #6ee7b7; }
+  html.oscuro .text-amber-700, html.oscuro .text-amber-800, html.oscuro .text-amber-900, html.oscuro .text-amber-600 { color: #fcd34d; }
+  html.oscuro .text-orange-800 { color: #fdba74; }
+  html.oscuro .border-amber-300, html.oscuro .border-amber-200 { border-color: rgb(245 158 11 / .45); }
+  html.oscuro .border-emerald-200 { border-color: rgb(16 185 129 / .4); }
+  html.oscuro .border-acento-200 { border-color: rgb(59 130 246 / .4); }
+  html.oscuro .ring-acento-200, html.oscuro .ring-sky-200 { --tw-ring-color: rgb(59 130 246 / .4); }
+  html.oscuro .ring-emerald-200 { --tw-ring-color: rgb(16 185 129 / .4); }
+  html.oscuro .ring-amber-200, html.oscuro .ring-amber-300 { --tw-ring-color: rgb(245 158 11 / .45); }
+
+  /* Campos de formulario */
+  html.oscuro input:not([type=checkbox]):not([type=range]), html.oscuro select, html.oscuro textarea { color-scheme: dark; }
+  html.oscuro .disabled\:bg-slate-100:disabled { background-color: #16213a; }
+
+  /* Gráficos Recharts */
+  html.oscuro .recharts-cartesian-axis-tick-value, html.oscuro .recharts-legend-item-text { fill: #cbd5e1; }
+  html.oscuro .recharts-cartesian-grid line { stroke: #24324d; }
+  html.oscuro .recharts-default-tooltip { background-color: #111a2e !important; border-color: #24324d !important; }
+
+  /* Decoración */
+  html.oscuro .silueta-vagon:not(.opacity-25) { color: #94a3b8; opacity: .14; }
+  html.oscuro .shadow-sm, html.oscuro .shadow-2xl, html.oscuro .shadow-lg { --tw-shadow-color: rgb(0 0 0 / .4); }
+}
