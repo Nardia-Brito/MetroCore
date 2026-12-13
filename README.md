@@ -109,7 +109,8 @@ Se usan con fines no comerciales y con crédito a sus autores:
 | `public/models/ens_semaforo.glb` | Miniature Railway Signal (2025) | Luke Brennan |
 | `public/models/motor_aguja.glb` | S700K point machine (2020) | mehrtash mz |
 
-`metro_quito.glb` (trazado de la línea) es del equipo. Para un uso comercial de los tres modelos anteriores hace falta permiso de sus autores.
+`metro_quito.glb` (trazado de la línea) es del equipo. Para un uso comercial de los tres modelos anteriores hace falta permiso de sus autores:
+no están cubiertos por la licencia MIT del repositorio.
 
 ## Excel oficial
 La vista Administrativo acepta el Excel del reto (hojas «AVISOS DE FALLA» u «OT»). La empresa se infiere
@@ -161,3 +162,8 @@ emergencias conectada entre roles, y cuantificación del tiempo ahorrado con cas
   las noticias no publican afectados ni pérdidas oficiales.
 - El trazado 3D de la línea es esquemático hasta recibir `linea.glb`.
 - `npm test` nunca se conecta a Firebase (modo `test`), aunque `.env` tenga credenciales.
+
+## Licencia
+El código de MetroCore se publica bajo la [licencia MIT](LICENSE) © 2026 Equipo Rielvisor.
+Los tres modelos 3D de GrabCAD (`ens_bogie_motor.glb`, `ens_semaforo.glb`, `motor_aguja.glb`) conservan la
+licencia de sus autores (ver [Créditos de los modelos 3D](#créditos-de-los-modelos-3d)).
