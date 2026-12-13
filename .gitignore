@@ -59,3 +59,7 @@ OneDrive*/
 !docs/manual/capturas/*.jpg
 # Presentación final (entregable)
 !docs/presentacion/MetroCore_CompuFest_2026.pdf
+
+# Gráficos y fotos del README
+!media/*.png
+!media/*.jpg
